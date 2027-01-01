@@ -1,0 +1,1359 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "4d6a2d494371143fd27d23877be5f4fb8446ba630ade8aab3cf228f157aeaba6",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "stat-ml",
+  "scope": {
+    "axiom_reports": 795,
+    "compared_theorems": 27,
+    "supporting": 768,
+    "note": "UniformDecisionTreeSizeLawHardest/Verify.lean runs #print axioms on 795 declarations: the 27 library theorems that prove the statements compared in Challenge.lean and 768 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. The field is_main is this audit's mark on the claims of the package's own list, and it is true for C1, C2, C3 and C4. These four claims rest on three compared theorems: C1 on VoteTrees.hardest_halfspace_size_law, C3 on VoteTrees.uniform_size_law, and both C2 and C4 on VoteTrees.log_size_law. The paper counts its main results in a list of its own, by theorem and not by claim, and its 3 main results are these three theorems. After the audit, AI systems corrected the wording of this record. Each new passage was then read by an AI system in a separate session that had not written it."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "\"A decision tree reading independent fair bits needs at most a constant times as many leaves to\nimitate any linear classifier as it needs for majority, even when the allowed error varies with dimension. For d bits and\nerror e below one half, both worst-case and majority sizes are within absolute factors of 2^(td)/sqrt(1+td), where t =\ncos²(πe). In odd dimensions their ratio tends to one whenever the size grows without bound.\" Here `d ≥ 1` and `0 ≤ e < 1/2`.",
+      "is_main": true,
+      "lean_theorem": "VoteTrees.hardest_halfspace_size_law",
+      "lean_statement_sha256": "5699eeb8168c48a4ae595de89c584d121670237228f66438c211599a0dbb6e8d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "VoteTrees.hardest_halfspace_size_law proves all three parts at full strength: an absolute constant K before d ≥ 1, 0 ≤ ε < 1 / 2, and f with VoteTrees.IsHalfspace f giving VoteTrees.treeSize ε f ≤ K * VoteTrees.treeSize ε (VoteTrees.vote d d); absolute constants 0 < a ≤ A sandwiching both VoteTrees.treeSize ε (VoteTrees.vote d d) and VoteTrees.worstTreeSize {f | VoteTrees.IsHalfspace f} ε between multiples of VoteTrees.sizeScale d ε; and convergence of their ratio to 1 along every sequence of odd dimensions and errors in [0, 1 / 2) where VoteTrees.treeSize (es k) (VoteTrees.vote (ds k) (ds k)) diverges."
+    },
+    {
+      "id": "C2",
+      "informal_statement": "\"The uniform size law gives the hardest halfspace and majority the same leaf count up to absolute\nfactors, with base-two logarithm d cos²(πe) − ½ log₂(1 + d cos²(πe)) + O(1) at every error e from zero to below one half.\". [Theorem context: There is an absolute constant K such that for all d ≥ 1, all 0 ≤ ε < 1/2 and both classes C, with t = cos²(π ε), each of log₂ M_ε(C), log₂ T_ε(V_d) and log₂ R_ε(V_d) differs from t d - (1/2) log₂(1 + t d) by at most K.]",
+      "is_main": true,
+      "lean_theorem": "VoteTrees.log_size_law",
+      "lean_statement_sha256": "babf0c41bcf764623135c7091862c3e85f0c769dbe5311a699d80e4dd6c61e6f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "VoteTrees.log_size_law proves an absolute constant K before d ≥ 1, 0 ≤ ε < 1 / 2, and VoteTrees.IsTargetClass C such that Real.logb 2 of VoteTrees.worstTreeSize C ε, VoteTrees.treeSize ε (VoteTrees.vote d d), and VoteTrees.randSize ε (VoteTrees.vote d d) each lie within K of VoteTrees.cosSq ε * d - 1 / 2 * Real.logb 2 (1 + VoteTrees.cosSq ε * d), implying agreement of the hardest halfspace and majority leaf counts up to absolute factors."
+    },
+    {
+      "id": "C3",
+      "informal_statement": "\"In particular there are absolute constants 0<a≤A<∞ such that\na 2^{td}/√(1+td) ≤ R_ε(V_d) ≤ M_ε(C_d) ≤ A 2^{td}/√(1+td).\"",
+      "is_main": true,
+      "lean_theorem": "VoteTrees.uniform_size_law",
+      "lean_statement_sha256": "acb27cd184c4efc6e40d5ddbadcd905c6ee41109a476de683dfa8ff9670e6da6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "VoteTrees.uniform_size_law proves absolute constants 0 < a ≤ A before d ≥ 1, 0 ≤ ε < 1 / 2, and VoteTrees.IsTargetClass C such that a * VoteTrees.sizeScale d ε ≤ VoteTrees.randSize ε (VoteTrees.vote d d) ≤ VoteTrees.worstTreeSize C ε ≤ A * VoteTrees.sizeScale d ε."
+    },
+    {
+      "id": "C4",
+      "informal_statement": "\"Uniformly over the entire error range, log₂ M_ε(C_d) = td − ½log₂(1+td) + O(1).\nThe remainder is absolute.\". [Theorem context: There is an absolute constant K such that for all d ≥ 1, all 0 ≤ ε < 1/2 and both classes C, with t = cos²(π ε), each of log₂ M_ε(C), log₂ T_ε(V_d) and log₂ R_ε(V_d) differs from t d - (1/2) log₂(1 + t d) by at most K.]",
+      "is_main": true,
+      "lean_theorem": "VoteTrees.log_size_law",
+      "lean_statement_sha256": "babf0c41bcf764623135c7091862c3e85f0c769dbe5311a699d80e4dd6c61e6f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The first conjunct of VoteTrees.log_size_law proves an absolute constant K independent of d ≥ 1, 0 ≤ ε < 1 / 2, and VoteTrees.IsTargetClass C such that |Real.logb 2 (VoteTrees.worstTreeSize C ε) - (VoteTrees.cosSq ε * d - 1 / 2 * Real.logb 2 (1 + VoteTrees.cosSq ε * d))| ≤ K."
+    },
+    {
+      "id": "C5",
+      "informal_statement": "\"Then C_m(m+1)=1, n+1≤p≤n+2, and max{1, c_{n−1}/2} ≤ R_ε(V_d) ≤ T_ε(V_d) ≤ M_ε(C_d) ≤ c_p ≤ c_{n+2},\nwhere the left endpoint is 1 if n=0\", with `p` the least `i` with `C_m(i) ≥ 1 − 2ε`.",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.finite_size_bounds",
+      "lean_statement_sha256": "9e21ede7a809e2298f80724df66a6860bae4690c2e5583ecd24030a7c4fc792d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.finite_size_bounds proves for d ≥ 1, 0 ≤ ε < 1 / 2, and VoteTrees.IsTargetClass C that VoteTrees.arcMass (d / 2) (d / 2 + 1) = 1, VoteTrees.arcLevel d ε is IsLeast for {i | 1 - 2 * ε ≤ VoteTrees.arcMass (d / 2) i}, VoteTrees.baseLevel d ε + 1 ≤ VoteTrees.arcLevel d ε ≤ VoteTrees.baseLevel d ε + 2, and max 1 ((VoteTrees.baseLevel d ε - 1).centralBinom / 2) ≤ VoteTrees.randSize ε (VoteTrees.vote d d) ≤ VoteTrees.treeSize ε (VoteTrees.vote d d) ≤ VoteTrees.worstTreeSize C ε ≤ (VoteTrees.arcLevel d ε).centralBinom ≤ (VoteTrees.baseLevel d ε + 2).centralBinom; at VoteTrees.baseLevel d ε = 0, truncated subtraction gives 0 - 1 = 0 and max 1 (1 / 2) = 1, matching the stated n = 0 endpoint.",
+      "nonvacuous_witness": "VoteTrees.Sanity.finite_size_bounds_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "informal_statement": "\"For fixed 0<ε<1/2 this gives T_ε(V_d)=Θ_ε(2^{td}/√d), with constants depending only on\nε.\"",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.vote_size_fixed_error",
+      "lean_statement_sha256": "e2b3937e2a3f71547e997f761072d9c53ea96c6c25475a8726b278b5d1dea258",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.vote_size_fixed_error quantifies 0 < ε < 1 / 2 before ∃ a A with 0 < a ≤ A and ∀ d ≥ 1, sandwiching VoteTrees.treeSize ε (VoteTrees.vote d d) between a and A times 2 ^ (VoteTrees.cosSq ε * d) / √d.",
+      "nonvacuous_witness": "VoteTrees.Sanity.vote_size_fixed_error_nonvacuous"
+    },
+    {
+      "id": "C7",
+      "informal_statement": "\"Hence d^{−1}log₂ M_ε(d)→t uniformly even on [0,1/2)\". [Theorem context: For every δ > 0 there is D such that for all d ≥ D with d ≥ 1, all 0 ≤ ε < 1/2 and both classes C, with t = cos²(π ε): |log₂ M_ε(C) / d - t| ≤ δ, and log₂ T_ε(f) ≤ t d + δ d for every f in C.]",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.uniform_exponent",
+      "lean_statement_sha256": "a0eab5da27071640d9d2f23a8d213f8883bf7c224b0b6c9ce7591172378e6428",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The first conjunct of VoteTrees.uniform_exponent quantifies δ > 0, then D, then d ≥ D with d ≥ 1, 0 ≤ ε < 1 / 2, and VoteTrees.IsTargetClass C, giving |Real.logb 2 (VoteTrees.worstTreeSize C ε) / d - VoteTrees.cosSq ε| ≤ δ uniformly on [0, 1 / 2) for both classes, including halfspaces.",
+      "nonvacuous_witness": "VoteTrees.Sanity.uniform_exponent_nonvacuous"
+    },
+    {
+      "id": "C8",
+      "informal_statement": "\"log₂ T_ε(f) ≤ td+o(d) uniformly in both f∈C_d and ε.\". [Theorem context: For every δ > 0 there is D such that for all d ≥ D with d ≥ 1, all 0 ≤ ε < 1/2 and both classes C, with t = cos²(π ε): |log₂ M_ε(C) / d - t| ≤ δ, and log₂ T_ε(f) ≤ t d + δ d for every f in C.]",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.uniform_exponent",
+      "lean_statement_sha256": "a0eab5da27071640d9d2f23a8d213f8883bf7c224b0b6c9ce7591172378e6428",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The second conjunct of VoteTrees.uniform_exponent gives for all d ≥ D with d ≥ 1, 0 ≤ ε < 1 / 2, VoteTrees.IsTargetClass C, and every f ∈ C that Real.logb 2 (VoteTrees.treeSize ε f) ≤ VoteTrees.cosSq ε * d + δ * d uniformly in f and ε.",
+      "nonvacuous_witness": "VoteTrees.Sanity.uniform_exponent_nonvacuous"
+    },
+    {
+      "id": "C9",
+      "informal_statement": "\"Among maps τ from inputs to {0,…,d} for which {τ=j} depends only on the first j\nanswers, one has T_ε(V_d)=min{E 2^τ : E min(q,1−q)≤ε}, q=Pr[V_d(X)=1 | τ,S_τ].\"",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.vote_stopping_formula",
+      "lean_statement_sha256": "70c8f113d85e45fce5965794f2e23016a0e39f1e386f37e875b216b89605189a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.vote_stopping_formula proves for d ≥ 1 and 0 ≤ ε < 1 / 2 that (VoteTrees.treeSize ε (VoteTrees.vote d d) : ℝ) is IsLeast of {VoteTrees.stopCost τ | VoteTrees.IsStoppingRule τ ∧ VoteTrees.stopErr (VoteTrees.vote d d) τ ≤ ε}, matching the stopping-time formulation with VoteTrees.stopPosterior.",
+      "nonvacuous_witness": "VoteTrees.Sanity.vote_stopping_formula_nonvacuous"
+    },
+    {
+      "id": "C10",
+      "informal_statement": "Let d ≥ 1 and let f be nondecreasing in every bit. Then T_0(f) ≤ B(f), with equality exactly if f is the threshold x_1 + ... + x_d ≥ k for some 0 ≤ k ≤ d + 1. The two constants are among these.",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.zero_error_bound",
+      "lean_statement_sha256": "bb423f0d05cf4982a99aa211da254eb23b98c0cb87c8a96c2687dd97ab5fa1c7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.zero_error_bound proves for d ≥ 1 and Monotone f that VoteTrees.treeSize 0 f ≤ VoteTrees.sizeBound f with equality iff ∃ k ≤ d + 1, f = VoteTrees.threshold d d k, where k = 0 and k = d + 1 are the two constant functions.",
+      "nonvacuous_witness": "VoteTrees.Sanity.zero_error_bound_nonvacuous"
+    },
+    {
+      "id": "C11",
+      "informal_statement": "\"The maximum over all nondecreasing targets and M_0(C_d) both equal\nbinom(d+1,⌊(d+1)/2⌋). Among nondecreasing targets the maximizers are precisely Thr_{(d+1)/2} for odd d, and Thr_{d/2},\nThr_{d/2+1} for even d. In C_d the maximizers are exactly these functions with any subset of input bits complemented,\nincluding none.\"",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.zero_error_maximum",
+      "lean_statement_sha256": "b6922a42e80a6d78e8357c990e54dfcabd08263c2e8a04f059f8b66a8a6345b4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.zero_error_maximum proves for d ≥ 1 and VoteTrees.IsTargetClass C that (d + 1).choose ((d + 1) / 2) is IsGreatest of VoteTrees.treeSize 0 '' {f | Monotone f}, equals VoteTrees.worstTreeSize C 0, is attained among monotone targets iff VoteTrees.IsCentral f, and is attained in C iff f arises from a VoteTrees.IsCentral target by XORing input bits with some sign vector c : Fin d → Bool (including all-false).",
+      "nonvacuous_witness": "VoteTrees.Sanity.zero_error_maximum_nonvacuous"
+    },
+    {
+      "id": "C12",
+      "informal_statement": "Let d ≥ 1, let the order σ with the complemented bits c be admissible for f, and let h = H_{d,k} with 0 ≤ k ≤ d + 1. For every randomized tree G there is a randomized ordered tree F for the order σ with P_f(F) ≤ P_h(G) in every coordinate, if and only if |P(h(X) = 1) - 1/2| ≤ |P(f(X) = 1) - 1/2|.",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.profile_criterion",
+      "lean_statement_sha256": "7d88415db01e36596e4dac5183be45b8acf9bab311c67fd5941576dde835b6bf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.profile_criterion proves for d ≥ 1, VoteTrees.IsAdmissible f σ c, and k ≤ d + 1 that universal transfer (∀ G with VoteTrees.IsRandomTree G, ∃ F with VoteTrees.IsRandomOrderedTree σ F ∧ VoteTrees.ProfileLE F f G (VoteTrees.threshold d d k)) holds iff |VoteTrees.posFrac (VoteTrees.threshold d d k) - 1 / 2| ≤ |VoteTrees.posFrac f - 1 / 2|.",
+      "nonvacuous_witness": "VoteTrees.Sanity.profile_criterion_nonvacuous"
+    },
+    {
+      "id": "C13",
+      "informal_statement": "\"In particular, the transfer holds for h=V_d and every such f when d is\nodd.\"",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.odd_vote_transfer",
+      "lean_statement_sha256": "8416fc39c22fcc731c247990551e76d9093a8ea6776f38d9dcc46ffa02858636",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.odd_vote_transfer proves for Odd d, VoteTrees.IsAdmissible f σ c, and VoteTrees.IsRandomTree G that there exists F with VoteTrees.IsRandomOrderedTree σ F and VoteTrees.ProfileLE F f G (VoteTrees.vote d d).",
+      "nonvacuous_witness": "VoteTrees.Sanity.odd_vote_transfer_nonvacuous"
+    },
+    {
+      "id": "C14",
+      "informal_statement": "\"For either parity, every deterministic tree can be replaced by a deterministic ordered\ntree with exactly the same internal node counts at each depth and no larger error against f.\"",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.exists_ordered_tree",
+      "lean_statement_sha256": "d19dd8b4ce3a9fdbd80a6a6762c4962a9fc183d0530304ef6d1a01ff5c011623",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.exists_ordered_tree proves for d ≥ 1 (either parity), VoteTrees.IsAdmissible f σ c, and g with VoteTrees.DTree.ReadOnce g that there exists g' with VoteTrees.DTree.OrderedFrom σ g' 0, VoteTrees.DTree.splitsAt g' j = VoteTrees.DTree.splitsAt g j for all j, and VoteTrees.err g' f ≤ VoteTrees.err g f.",
+      "nonvacuous_witness": "VoteTrees.Sanity.exists_ordered_tree_nonvacuous"
+    },
+    {
+      "id": "C15",
+      "informal_statement": "\"R_ε(V_d) ≤ W_ε(C_d) ≤ B_*\", with `B_* = b_d R_ε(V_d)`. [Theorem context: Let d ≥ 1, 0 ≤ ε < 1/2, let C be one of the two classes, and let j be the least integer with binom(2j, j) ≥ 2 B_*, where B_* = b_d R_ε(V_d), with b_d = 1 for odd d and b_d = 2 for even d. Then R_ε(V_d) ≤ W_ε(C) ≤ B_* and M_ε(C) ≤ ⌈B_*⌉ + min(d - 1, 2j + 6). If d is odd, then also 0 ≤ M_ε(C) - T_ε(V_d) ≤ min(d - 1, 2j + 6).]",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.comparison_to_vote",
+      "lean_statement_sha256": "91b1e06f8d9a1712151291ec8912e2d6b54c8fa68205c31fcf121f58729620a9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The first two conjuncts of VoteTrees.comparison_to_vote prove for d ≥ 1, 0 ≤ ε < 1 / 2, and VoteTrees.IsTargetClass C that VoteTrees.randSize ε (VoteTrees.vote d d) ≤ VoteTrees.worstRandSize C ε ≤ VoteTrees.voteBudget d ε.",
+      "nonvacuous_witness": "VoteTrees.Sanity.comparison_to_vote_nonvacuous"
+    },
+    {
+      "id": "C16",
+      "informal_statement": "\"M_ε(C_d) ≤ ⌈B_*⌉+min(d−1,2j+6)\", with the least `j ≥ 0` for which `c_j ≥ 2B_*`. [Theorem context: Let d ≥ 1, 0 ≤ ε < 1/2, let C be one of the two classes, and let j be the least integer with binom(2j, j) ≥ 2 B_*, where B_* = b_d R_ε(V_d), with b_d = 1 for odd d and b_d = 2 for even d. Then R_ε(V_d) ≤ W_ε(C) ≤ B_* and M_ε(C) ≤ ⌈B_*⌉ + min(d - 1, 2j + 6). If d is odd, then also 0 ≤ M_ε(C) - T_ε(V_d) ≤ min(d - 1, 2j + 6).]",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.comparison_to_vote",
+      "lean_statement_sha256": "91b1e06f8d9a1712151291ec8912e2d6b54c8fa68205c31fcf121f58729620a9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The third conjunct of VoteTrees.comparison_to_vote proves for d ≥ 1, 0 ≤ ε < 1 / 2, and VoteTrees.IsTargetClass C that VoteTrees.worstTreeSize C ε ≤ ⌈VoteTrees.voteBudget d ε⌉₊ + min (d - 1) (2 * VoteTrees.centralIndex (2 * VoteTrees.voteBudget d ε) + 6).",
+      "nonvacuous_witness": "VoteTrees.Sanity.comparison_to_vote_nonvacuous"
+    },
+    {
+      "id": "C17",
+      "informal_statement": "\"In particular for odd d, 0 ≤ M_ε(C_d)−T_ε(V_d) ≤ min(d−1,2j+6).\". [Theorem context: Let d ≥ 1, 0 ≤ ε < 1/2, let C be one of the two classes, and let j be the least integer with binom(2j, j) ≥ 2 B_*, where B_* = b_d R_ε(V_d), with b_d = 1 for odd d and b_d = 2 for even d. Then R_ε(V_d) ≤ W_ε(C) ≤ B_* and M_ε(C) ≤ ⌈B_*⌉ + min(d - 1, 2j + 6). If d is odd, then also 0 ≤ M_ε(C) - T_ε(V_d) ≤ min(d - 1, 2j + 6).]",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.comparison_to_vote",
+      "lean_statement_sha256": "91b1e06f8d9a1712151291ec8912e2d6b54c8fa68205c31fcf121f58729620a9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The fourth conjunct of VoteTrees.comparison_to_vote proves for Odd d that VoteTrees.treeSize ε (VoteTrees.vote d d) ≤ VoteTrees.worstTreeSize C ε and VoteTrees.worstTreeSize C ε ≤ VoteTrees.treeSize ε (VoteTrees.vote d d) + min (d - 1) (2 * VoteTrees.centralIndex (2 * VoteTrees.voteBudget d ε) + 6), equivalent to 0 ≤ M_ε(C_d) - T_ε(V_d) ≤ min(d - 1, 2j + 6) without natural subtraction.",
+      "nonvacuous_witness": "VoteTrees.Sanity.comparison_to_vote_nonvacuous"
+    },
+    {
+      "id": "C18",
+      "informal_statement": "\"Here 2j=log₂ B_*+½log₂(1+log₂ B_*)+O(1) with absolute remainder.\"",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.additive_term_expansion",
+      "lean_statement_sha256": "5001b24294498372c06a97d078f787947297eca877570ad82430966b8a8f9d38",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "VoteTrees.additive_term_expansion proves an absolute constant K before d ≥ 1 and 0 ≤ ε < 1 / 2 such that |2 * VoteTrees.centralIndex (2 * VoteTrees.voteBudget d ε) - (Real.logb 2 (VoteTrees.voteBudget d ε) + 1 / 2 * Real.logb 2 (1 + Real.logb 2 (VoteTrees.voteBudget d ε)))| ≤ K."
+    },
+    {
+      "id": "C19",
+      "informal_statement": "\"The ratio M_ε(C_d)/T_ε(V_d) tends to one along every sequence of odd dimensions and errors with\ntd→∞, equivalently T_ε(V_d)→∞. This includes uniform convergence for 0≤ε≤e for any fixed 0≤e<1/2.\"",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.odd_ratio_limit",
+      "lean_statement_sha256": "8a0b59313f6fa6eb7403552a04abc8ab72db1e486be48ac9084ad597174473e0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "VoteTrees.odd_ratio_limit proves both parts: along any sequence of odd dimensions ds k, errors es k ∈ [0, 1 / 2), and classes Cs k with VoteTrees.IsTargetClass (Cs k), divergence of VoteTrees.treeSize (es k) (VoteTrees.vote (ds k) (ds k)) is equivalent to divergence of VoteTrees.cosSq (es k) * ds k and implies convergence of VoteTrees.worstTreeSize (Cs k) (es k) / VoteTrees.treeSize (es k) (VoteTrees.vote (ds k) (ds k)) to 1; and for every 0 ≤ e < 1 / 2 and δ > 0 there exists D such that the ratio is within δ of 1 uniformly for odd d ≥ D, 0 ≤ ε ≤ e, and VoteTrees.IsTargetClass C."
+    },
+    {
+      "id": "C20",
+      "informal_statement": "Let d be odd, 0 ≤ ε < 1/2, and let i be the least integer with binom(2i, i) ≥ T_ε(V_d). Some tree with error at most ε against V_d and exactly T_ε(V_d) leaves has depth at most 4i + 2 ⌈log₂(2i + 1)⌉ + 2.",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.odd_vote_depth",
+      "lean_statement_sha256": "d4d1da523057c922f544dcc80240489d58ab3389962d96ec3987ac4bf9ef0fad",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.odd_vote_depth proves for Odd d and 0 ≤ ε < 1 / 2 that there exists g with VoteTrees.DTree.ReadOnce g, VoteTrees.err g (VoteTrees.vote d d) ≤ ε, VoteTrees.DTree.leaves g = VoteTrees.treeSize ε (VoteTrees.vote d d), and VoteTrees.DTree.depth g ≤ 4 * i + 2 * ⌈Real.logb 2 (2 * i + 1)⌉₊ + 2 where i = VoteTrees.centralIndex (VoteTrees.treeSize ε (VoteTrees.vote d d)).",
+      "nonvacuous_witness": "VoteTrees.Sanity.odd_vote_depth_nonvacuous"
+    },
+    {
+      "id": "C21",
+      "informal_statement": "\"For every f∈R_d, T_ε(f)≤⌈R_ε(f)⌉+d−1\".",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.rounding_bound",
+      "lean_statement_sha256": "848901a219ca97c5fd087b5dd0deb38f948d1e367154e909354d334e2163cb53",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.rounding_bound proves for d ≥ 1, 0 ≤ ε < 1 / 2, and VoteTrees.HasAdmissibleOrder f that VoteTrees.treeSize ε f ≤ ⌈VoteTrees.randSize ε f⌉₊ + (d - 1).",
+      "nonvacuous_witness": "VoteTrees.Sanity.rounding_bound_nonvacuous"
+    },
+    {
+      "id": "C22",
+      "informal_statement": "\"with equality for H_{d,d} at ε=2^{−d}(1−1/d).\"",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.rounding_bound_sharp",
+      "lean_statement_sha256": "4699e42f5e85b2be62d61278a299e1deaefc9c3e4847df547c4d000ee03257a6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.rounding_bound_sharp proves for all d ≥ 1 that VoteTrees.HasAdmissibleOrder (VoteTrees.threshold d d d), 0 ≤ (1 - 1 / d) / 2 ^ d < 1 / 2, and VoteTrees.treeSize ((1 - 1 / d) / 2 ^ d) (VoteTrees.threshold d d d) = ⌈VoteTrees.randSize ((1 - 1 / d) / 2 ^ d) (VoteTrees.threshold d d d)⌉₊ + (d - 1).",
+      "nonvacuous_witness": "VoteTrees.Sanity.rounding_bound_sharp_nonvacuous"
+    },
+    {
+      "id": "C23",
+      "informal_statement": "\"For even d=2m the randomized factor 2 is optimal uniformly in\ndimension and error. At ε=(1−u_m)/2, R_ε(V_d)=1, R_ε(V_{d−1})=2−1/d.\"",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.even_factor_sharp",
+      "lean_statement_sha256": "b8d3430b2438a0feab3db764f98ee815b6c44d4c663eea097823a984ae27d8bb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.even_factor_sharp proves for every m ≥ 1 that ε = (1 - VoteTrees.centralProb m) / 2 lies in [0, 1 / 2), VoteTrees.randSize ε (VoteTrees.vote (2 * m) (2 * m)) = 1, VoteTrees.randSize ε (VoteTrees.vote (2 * m) (2 * m - 1)) = 2 - 1 / (2 * m), and (2 - 1 / (2 * m)) * VoteTrees.randSize ε (VoteTrees.vote (2 * m) (2 * m)) ≤ VoteTrees.worstRandSize C ε for every VoteTrees.IsTargetClass C, establishing optimality of the uniform factor 2.",
+      "nonvacuous_witness": "VoteTrees.Sanity.even_factor_sharp_nonvacuous"
+    },
+    {
+      "id": "C24",
+      "informal_statement": "\"There is a positive continuous convex function F:R→(0,∞) satisfying F(z+1)=4F(z) for all real\nz. It is affine with slope 2 on some interval of length at least 1/4.\". [Theorem context: There is a function F on the real line with the following properties. 1. F is continuous, convex and positive, and F(z + 1) = 4 F(z) for all real z. 2. On some interval of length 1/4 it is affine with slope 2. 3. The function 4^(-z) F(z) is not constant. By 1 it is continuous and has the period 1. 4. Let 0 < a ≤ b < 1/2. As d → ∞, uniformly for a ≤ ε ≤ b, the quotients of T_ε(V_d) and of R_ε(V_d) by binom(2n, n) / b_d differ from F({m t} + 1/4 + t/2) by o(1), where m = ⌊d/2⌋, t = cos²(π ε) and n = ⌊m t⌋, and b_d is 1 for odd and 2 for even d. For odd d the same holds for M_ε(C) and W_ε(C), for both classes C. 5. For every integer H ≥ 1 there is a constant A > 0 such that for all sufficiently large K and all real z with |z| ≤ H, the finite minimum Q_K(z) is not ∞ and |Q_K(z) - F(z)| ≤ A * 2^(-K).]",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.leading_factor",
+      "lean_statement_sha256": "cfd692e222eeafac15a00be0b6bc685810b065865435f2f4ebaf6f3379d64638",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The first five conjuncts under the single existential ∃ F : ℝ → ℝ in VoteTrees.leading_factor prove Continuous F, ConvexOn ℝ Set.univ F, ∀ z, 0 < F z, ∀ z, F (z + 1) = 4 * F z, and ∃ z₀, ∀ z ∈ Set.Icc z₀ (z₀ + 1 / 4), F z = F z₀ + 2 * (z - z₀)."
+    },
+    {
+      "id": "C25",
+      "informal_statement": "\"Uniformly for ε in any compact subset of (0,1/2), as d→∞, T_ε(V_d) = (c_n/b_d)\n[F({mt}+1/4+t/2)+o(1)]. The same formula holds for R_ε(V_d)\". [Theorem context: There is a function F on the real line with the following properties. 1. F is continuous, convex and positive, and F(z + 1) = 4 F(z) for all real z. 2. On some interval of length 1/4 it is affine with slope 2. 3. The function 4^(-z) F(z) is not constant. By 1 it is continuous and has the period 1. 4. Let 0 < a ≤ b < 1/2. As d → ∞, uniformly for a ≤ ε ≤ b, the quotients of T_ε(V_d) and of R_ε(V_d) by binom(2n, n) / b_d differ from F({m t} + 1/4 + t/2) by o(1), where m = ⌊d/2⌋, t = cos²(π ε) and n = ⌊m t⌋, and b_d is 1 for odd and 2 for even d. For odd d the same holds for M_ε(C) and W_ε(C), for both classes C. 5. For every integer H ≥ 1 there is a constant A > 0 such that for all sufficiently large K and all real z with |z| ≤ H, the finite minimum Q_K(z) is not ∞ and |Q_K(z) - F(z)| ≤ A * 2^(-K).]",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.leading_factor",
+      "lean_statement_sha256": "cfd692e222eeafac15a00be0b6bc685810b065865435f2f4ebaf6f3379d64638",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The seventh conjunct of VoteTrees.leading_factor proves for all 0 < a ≤ b < 1 / 2 (covering every compact subset of (0, 1 / 2)) and every δ > 0 that there exists D such that for all d ≥ D and ε ∈ Set.Icc a b, both VoteTrees.treeSize ε (VoteTrees.vote d d) / VoteTrees.leadUnit d ε and VoteTrees.randSize ε (VoteTrees.vote d d) / VoteTrees.leadUnit d ε lie within δ of F (VoteTrees.phase d ε)."
+    },
+    {
+      "id": "C26",
+      "informal_statement": "the same formula holds \"in odd dimensions for M_ε(C_d) and W_ε(C_d).\". [Theorem context: There is a function F on the real line with the following properties. 1. F is continuous, convex and positive, and F(z + 1) = 4 F(z) for all real z. 2. On some interval of length 1/4 it is affine with slope 2. 3. The function 4^(-z) F(z) is not constant. By 1 it is continuous and has the period 1. 4. Let 0 < a ≤ b < 1/2. As d → ∞, uniformly for a ≤ ε ≤ b, the quotients of T_ε(V_d) and of R_ε(V_d) by binom(2n, n) / b_d differ from F({m t} + 1/4 + t/2) by o(1), where m = ⌊d/2⌋, t = cos²(π ε) and n = ⌊m t⌋, and b_d is 1 for odd and 2 for even d. For odd d the same holds for M_ε(C) and W_ε(C), for both classes C. 5. For every integer H ≥ 1 there is a constant A > 0 such that for all sufficiently large K and all real z with |z| ≤ H, the finite minimum Q_K(z) is not ∞ and |Q_K(z) - F(z)| ≤ A * 2^(-K).]",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.leading_factor",
+      "lean_statement_sha256": "cfd692e222eeafac15a00be0b6bc685810b065865435f2f4ebaf6f3379d64638",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The odd-dimension branch of the seventh conjunct of VoteTrees.leading_factor proves that under the same uniform D for ε ∈ Set.Icc a b, whenever Odd d and VoteTrees.IsTargetClass C, both VoteTrees.worstTreeSize C ε / VoteTrees.leadUnit d ε and VoteTrees.worstRandSize C ε / VoteTrees.leadUnit d ε lie within δ of F (VoteTrees.phase d ε)."
+    },
+    {
+      "id": "C27",
+      "informal_statement": "\"Thus the continuous 1-periodic function 4^{−z}F(z) governing the modulation is nonconstant.\". [Theorem context: There is a function F on the real line with the following properties. 1. F is continuous, convex and positive, and F(z + 1) = 4 F(z) for all real z. 2. On some interval of length 1/4 it is affine with slope 2. 3. The function 4^(-z) F(z) is not constant. By 1 it is continuous and has the period 1. 4. Let 0 < a ≤ b < 1/2. As d → ∞, uniformly for a ≤ ε ≤ b, the quotients of T_ε(V_d) and of R_ε(V_d) by binom(2n, n) / b_d differ from F({m t} + 1/4 + t/2) by o(1), where m = ⌊d/2⌋, t = cos²(π ε) and n = ⌊m t⌋, and b_d is 1 for odd and 2 for even d. For odd d the same holds for M_ε(C) and W_ε(C), for both classes C. 5. For every integer H ≥ 1 there is a constant A > 0 such that for all sufficiently large K and all real z with |z| ≤ H, the finite minimum Q_K(z) is not ∞ and |Q_K(z) - F(z)| ≤ A * 2^(-K).]",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.leading_factor",
+      "lean_statement_sha256": "cfd692e222eeafac15a00be0b6bc685810b065865435f2f4ebaf6f3379d64638",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The sixth conjunct of VoteTrees.leading_factor proves ¬ ∃ c : ℝ, ∀ z : ℝ, (4 : ℝ) ^ (-z) * F z = c, and continuity and 1-periodicity of 4 ^ (-z) * F z follow directly from Continuous F and ∀ z, F (z + 1) = 4 * F z in the same theorem."
+    },
+    {
+      "id": "C28",
+      "informal_statement": "\"For every integer H≥1, for all sufficiently large K depending only on H,\nsup_{|z|≤H}|Q_K(z)−F(z)| ≤ A_H 2^{−K} for a finite constant A_H>0 depending only on H.\". [Theorem context: There is a function F on the real line with the following properties. 1. F is continuous, convex and positive, and F(z + 1) = 4 F(z) for all real z. 2. On some interval of length 1/4 it is affine with slope 2. 3. The function 4^(-z) F(z) is not constant. By 1 it is continuous and has the period 1. 4. Let 0 < a ≤ b < 1/2. As d → ∞, uniformly for a ≤ ε ≤ b, the quotients of T_ε(V_d) and of R_ε(V_d) by binom(2n, n) / b_d differ from F({m t} + 1/4 + t/2) by o(1), where m = ⌊d/2⌋, t = cos²(π ε) and n = ⌊m t⌋, and b_d is 1 for odd and 2 for even d. For odd d the same holds for M_ε(C) and W_ε(C), for both classes C. 5. For every integer H ≥ 1 there is a constant A > 0 such that for all sufficiently large K and all real z with |z| ≤ H, the finite minimum Q_K(z) is not ∞ and |Q_K(z) - F(z)| ≤ A * 2^(-K).]",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.leading_factor",
+      "lean_statement_sha256": "cfd692e222eeafac15a00be0b6bc685810b065865435f2f4ebaf6f3379d64638",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The eighth conjunct of VoteTrees.leading_factor proves for every H ≥ 1 that there exist A > 0 and K₀ such that for all K ≥ K₀ and |z| ≤ H, VoteTrees.windowCost K z ≠ ⊤ and |(VoteTrees.windowCost K z).toReal - F z| ≤ A * (2 : ℝ) ^ (-(K : ℝ)), where VoteTrees.windowCost is defined from VoteTrees.IsWindowForest, VoteTrees.forestCost, VoteTrees.forestReward, and VoteTrees.DTree.zeroReward."
+    },
+    {
+      "id": "C29",
+      "informal_statement": "for every fixed `0<ε<1/2`, \"liminf_{m→∞}\nT_ε(V_{2m−1})/T_ε(V_{2m}) ≥ 2/(1+3t), lim_{h→∞}(∏_{m=1}^h T_ε(V_{2m−1})/T_ε(V_{2m}))^{1/h}=2^{1−2t}, also with R_ε\nthroughout.\". [Theorem context: Let 0 < ε < 1/2 be fixed and t = cos²(π ε). Let S d a be T_ε(V_a) for all d, a, or R_ε(V_a) for all d, a, on d bits. 1. The lower limit of S(V_{2m-1}) / S(V_{2m}) on 2m bits is at least 2 / (1 + 3t): every smaller number b is exceeded by the ratio for all large m. 2. The geometric mean of these ratios over m = 1, ..., h tends to 2^(1 - 2t). 3. If t < 1/3, the vote that ignores one bit is strictly harder for all sufficiently large m. 4. If ε > 1/4, it is strictly harder for infinitely many m.]",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.vote_pair_comparison",
+      "lean_statement_sha256": "444aa16eccdec368feb2b13f23d2ce061b79c5831be29e65e0e091acbad0ddeb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The first two conjuncts of VoteTrees.vote_pair_comparison prove for fixed 0 < ε < 1 / 2 and VoteTrees.IsVoteSize ε S (covering both VoteTrees.treeSize and VoteTrees.randSize) that every b < 2 / (1 + 3 * VoteTrees.cosSq ε) is eventually exceeded by S (2 * m) (2 * m - 1) / S (2 * m) (2 * m) and that the geometric mean over m ∈ Finset.Icc 1 h tends to (2 : ℝ) ^ (1 - 2 * VoteTrees.cosSq ε).",
+      "nonvacuous_witness": "VoteTrees.Sanity.vote_pair_comparison_nonvacuous"
+    },
+    {
+      "id": "C30",
+      "informal_statement": "\"In particular the vote ignoring one bit is strictly harder for all\nsufficiently large even dimensions if t<1/3, and for infinitely many if ε>1/4.\". [Theorem context: Let 0 < ε < 1/2 be fixed and t = cos²(π ε). Let S d a be T_ε(V_a) for all d, a, or R_ε(V_a) for all d, a, on d bits. 1. The lower limit of S(V_{2m-1}) / S(V_{2m}) on 2m bits is at least 2 / (1 + 3t): every smaller number b is exceeded by the ratio for all large m. 2. The geometric mean of these ratios over m = 1, ..., h tends to 2^(1 - 2t). 3. If t < 1/3, the vote that ignores one bit is strictly harder for all sufficiently large m. 4. If ε > 1/4, it is strictly harder for infinitely many m.]",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.vote_pair_comparison",
+      "lean_statement_sha256": "444aa16eccdec368feb2b13f23d2ce061b79c5831be29e65e0e091acbad0ddeb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The third and fourth conjuncts of VoteTrees.vote_pair_comparison prove for fixed 0 < ε < 1 / 2 and VoteTrees.IsVoteSize ε S that S (2 * m) (2 * m) < S (2 * m) (2 * m - 1) holds eventually when VoteTrees.cosSq ε < 1 / 3 and infinitely often when 1 / 4 < ε.",
+      "nonvacuous_witness": "VoteTrees.Sanity.vote_pair_comparison_nonvacuous"
+    },
+    {
+      "id": "C31",
+      "informal_statement": "\"For f∈R_d it equals the error of reading the first r bits in any admissible order\nand returning the more likely target value given those answers, with ties returned as 1\", for `0 ≤ r ≤ d`.",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.depth_law",
+      "lean_statement_sha256": "5b13c2ceef4383f7c395940dad356a3ac667866bf2b0efd1d4a0ccd84f7ca6e1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.depth_law proves for d ≥ 1, VoteTrees.IsAdmissible f σ c, and r ≤ d that VoteTrees.depthErr r f = VoteTrees.prefixErr σ r f, where VoteTrees.prefixRule returns true on ties.",
+      "nonvacuous_witness": "VoteTrees.Sanity.depth_law_nonvacuous"
+    },
+    {
+      "id": "C32",
+      "informal_statement": "\"For r=d the worst error is zero. For 0≤r<d, let s be the largest odd integer at most d−r, set\na=r+s [...] Then max_{f∈C_d} D_r(f) = D_r(V_a) = 2^{−r}∑_{j=0}^r binom(r,j)min(p_j,1−p_j)\", with `p_j = Pr[Z ≥ ⌈a/2⌉ − j]`\nfor a binomial `Z` with `s` trials of success probability `1/2`.",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.worst_depth_error",
+      "lean_statement_sha256": "383e8cefa1246f8877965a531df81ea333d0bf133e9d06ffcd7516d640fe2b89",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.worst_depth_error proves for d ≥ 1 and VoteTrees.IsTargetClass C that VoteTrees.worstDepthErr C d = 0, and for all r, s with Odd s and r + s ≤ d ≤ r + s + 1 (uniquely selecting the largest odd s ≤ d - r for every 0 ≤ r < d, with r + s = d - 1 when d - r is even) that VoteTrees.worstDepthErr C r = VoteTrees.depthErr r (VoteTrees.vote d (r + s)) and equals the binomial sum using VoteTrees.restProb s (r + s) j.",
+      "nonvacuous_witness": "VoteTrees.Sanity.worst_depth_error_nonvacuous"
+    },
+    {
+      "id": "C33",
+      "informal_statement": "`T_ε(f)`, `R_ε(f)` and `D_r(f)` are minima, `M_ε(C)`, `W_ε(C)` and the worst error at a depth are\nmaxima, for `ε ≥ 0` where an error is given, and a finite `Q_K(z)` is a minimum.",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.optima_attained",
+      "lean_statement_sha256": "15fc717e9e0a4c3fd9cd33250fbf57078c6b34857d719a45813216ef105a637f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.optima_attained proves for d ≥ 1 that VoteTrees.treeSize ε f and VoteTrees.randSize ε f are IsLeast for ε ≥ 0, VoteTrees.depthErr r f is IsLeast for every r, VoteTrees.worstTreeSize C ε and VoteTrees.worstRandSize C ε are IsGreatest for VoteTrees.IsTargetClass C and ε ≥ 0, VoteTrees.worstDepthErr C r is IsGreatest for every r, and finite VoteTrees.windowCost K z is attained by some μ satisfying VoteTrees.IsWindowForest K μ and (K : ℝ) + z ≤ VoteTrees.forestReward K μ.",
+      "nonvacuous_witness": "VoteTrees.Sanity.optima_attained_nonvacuous"
+    },
+    {
+      "id": "C34",
+      "informal_statement": "\"Its leaf count is L(g)=1+∑_{j=0}^{d−1}a_j(g)\", and \"Equivalently, the comparison of expected node\ncounts compares all the tail probabilities Pr[τ_G>j] in the same direction\".",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.node_counts",
+      "lean_statement_sha256": "39314d1021158b1a0ceb25bc63f6958956a413674a1f6c77fb3c55149e534369",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "VoteTrees.node_counts proves both identities for every deterministic tree with VoteTrees.DTree.ReadOnce g and every randomized tree with VoteTrees.IsRandomTree G: leaf count equals 1 + ∑_{j<d} VoteTrees.DTree.splitsAt g j (and similarly for VoteTrees.meanLeaves and VoteTrees.meanSplits), and the tail probability j < VoteTrees.DTree.asked g x equals VoteTrees.DTree.splitsAt g j / 2 ^ j (and similarly in expectation under VoteTrees.mean)."
+    },
+    {
+      "id": "C35",
+      "informal_statement": "`T_ε(f)` is the same number if the trees may ask a bit again on a path.",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.treeSize_eq_unrestricted",
+      "lean_statement_sha256": "a94d712fc0f3df30be814356c915cd113446fc00814f7681af9afde437388c92",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "VoteTrees.treeSize_eq_unrestricted proves for every d, ε, and f that VoteTrees.treeSize ε f equals sInf {L | ∃ g : VoteTrees.DTree d, VoteTrees.err g f ≤ ε ∧ VoteTrees.DTree.leaves g = L} without the VoteTrees.DTree.ReadOnce condition."
+    },
+    {
+      "id": "C36",
+      "informal_statement": "\"For halfspaces one may flip the negative weights and sort by nonincreasing absolute\nweight, breaking ties arbitrarily.\"",
+      "is_main": false,
+      "lean_theorem": "VoteTrees.halfspace_admissible",
+      "lean_statement_sha256": "1362f302152945ea5a2a36860c4d44a5c0cab1aa851a81954d209fc12fa8c83e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "VoteTrees.halfspace_admissible proves for every halfspace f with weights w and threshold θ and every permutation σ sorting |w (σ ·)| nonincreasingly (breaking ties arbitrarily) that VoteTrees.IsAdmissible f σ (fun i => decide (w i < 0)) and VoteTrees.HasAdmissibleOrder f.",
+      "nonvacuous_witness": "VoteTrees.Sanity.halfspace_admissible_nonvacuous"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "VoteTrees.DTree.zeroReward",
+      "kind": "division_operator",
+      "justification": "The natural division j / 2 in VoteTrees.DTree.zeroReward occurs inside the guard s = 0 ∧ Even j, where j is even so j / 2 is exact."
+    },
+    {
+      "declaration": "VoteTrees.DTree.zeroReward",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction (K : ℤ) - ((j / 2 : ℕ) : ℤ) in VoteTrees.DTree.zeroReward is integer subtraction in ℤ, not truncating natural subtraction."
+    },
+    {
+      "declaration": "VoteTrees.IsCentral",
+      "kind": "division_operator",
+      "justification": "The natural divisions (d + 1) / 2 and d / 2 in VoteTrees.IsCentral intentionally compute ⌈d / 2⌉ and ⌊d / 2⌋ for the central threshold indices."
+    },
+    {
+      "declaration": "VoteTrees.additive_term_expansion",
+      "kind": "division_operator",
+      "justification": "Real divisions 1 / 2 in VoteTrees.additive_term_expansion have nonzero constant denominator 2."
+    },
+    {
+      "declaration": "VoteTrees.additive_term_expansion",
+      "kind": "junk_value_api",
+      "justification": "Under d ≥ 1 and 0 ≤ ε < 1 / 2, VoteTrees.one_le_voteBudget shows VoteTrees.voteBudget d ε ≥ 1, so both arguments to Real.logb 2 in VoteTrees.additive_term_expansion are at least 1 and strictly positive."
+    },
+    {
+      "declaration": "VoteTrees.additive_term_expansion",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in VoteTrees.additive_term_expansion is real subtraction in ℝ, not truncating natural subtraction."
+    },
+    {
+      "declaration": "VoteTrees.arcLevel",
+      "kind": "division_operator",
+      "justification": "The natural division d / 2 in VoteTrees.arcLevel intentionally computes m = ⌊d / 2⌋."
+    },
+    {
+      "declaration": "VoteTrees.arcLevel",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.arcLevel, Nat.sInf is attained as a genuine minimum: VoteTrees.finite_size_bounds proves IsLeast {i | 1 - 2 * ε ≤ VoteTrees.arcMass (d / 2) i} (VoteTrees.arcLevel d ε) for d ≥ 1 and 0 ≤ ε < 1 / 2."
+    },
+    {
+      "declaration": "VoteTrees.arcLevel",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction 1 - 2 * ε in VoteTrees.arcLevel is real subtraction in ℝ, not truncating natural subtraction."
+    },
+    {
+      "declaration": "VoteTrees.arcMass",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction m - j in VoteTrees.arcMass is exact whenever i ≤ m + 1 since j < i implies j ≤ m; VoteTrees.finite_size_bounds evaluates VoteTrees.arcMass at i = d / 2 + 1 and proves VoteTrees.arcLevel d ε ≤ d / 2 + 1."
+    },
+    {
+      "declaration": "VoteTrees.baseLevel",
+      "kind": "division_operator",
+      "justification": "The natural division d / 2 in VoteTrees.baseLevel intentionally computes m = ⌊d / 2⌋."
+    },
+    {
+      "declaration": "VoteTrees.centralIndex",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.centralIndex, Nat.sInf is attained as a genuine minimum for every x : ℝ because Nat.centralBinom is unbounded (proved by VoteTrees.centralIndex_isLeast)."
+    },
+    {
+      "declaration": "VoteTrees.centralProb",
+      "kind": "division_operator",
+      "justification": "The real division by 4 ^ j in VoteTrees.centralProb always has strictly positive denominator 4 ^ j ≥ 1."
+    },
+    {
+      "declaration": "VoteTrees.comparison_to_vote",
+      "kind": "division_operator",
+      "justification": "The real division 1 / 2 in VoteTrees.comparison_to_vote has nonzero constant denominator 2."
+    },
+    {
+      "declaration": "VoteTrees.comparison_to_vote",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction d - 1 in VoteTrees.comparison_to_vote is exact under the hypothesis 1 ≤ d."
+    },
+    {
+      "declaration": "VoteTrees.depthErr",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.depthErr, Real.sInf is attained as a genuine minimum over a nonempty finite set of rational errors for d ≥ 1 and every r : ℕ (proved by VoteTrees.optima_attained)."
+    },
+    {
+      "declaration": "VoteTrees.err",
+      "kind": "division_operator",
+      "justification": "The real division by 2 ^ d in VoteTrees.err always has strictly positive denominator 2 ^ d ≥ 1."
+    },
+    {
+      "declaration": "VoteTrees.even_factor_sharp",
+      "kind": "division_operator",
+      "justification": "Real divisions in VoteTrees.even_factor_sharp divide by constant 2 or by (2 * m : ℝ), which is at least 2 under the hypothesis 1 ≤ m."
+    },
+    {
+      "declaration": "VoteTrees.even_factor_sharp",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction 2 * m - 1 in VoteTrees.even_factor_sharp is exact under the hypothesis 1 ≤ m."
+    },
+    {
+      "declaration": "VoteTrees.finite_size_bounds",
+      "kind": "division_operator",
+      "justification": "Natural division d / 2 in VoteTrees.finite_size_bounds intentionally computes ⌊d / 2⌋, and real divisions divide by nonzero constant 2."
+    },
+    {
+      "declaration": "VoteTrees.finite_size_bounds",
+      "kind": "nat_truncating_sub",
+      "justification": "In VoteTrees.finite_size_bounds, VoteTrees.baseLevel d ε - 1 is wrapped in max 1 (((VoteTrees.baseLevel d ε - 1).centralBinom : ℝ) / 2); when VoteTrees.baseLevel d ε = 0, truncated subtraction gives 0 and max 1 (1 / 2) = 1, matching the source statement's explicit n = 0 endpoint."
+    },
+    {
+      "declaration": "VoteTrees.forestCost",
+      "kind": "division_operator",
+      "justification": "The real division by 4 ^ K in VoteTrees.forestCost always has strictly positive denominator 4 ^ K ≥ 1."
+    },
+    {
+      "declaration": "VoteTrees.forestReward",
+      "kind": "division_operator",
+      "justification": "The real division by 4 ^ K in VoteTrees.forestReward always has strictly positive denominator 4 ^ K ≥ 1."
+    },
+    {
+      "declaration": "VoteTrees.forestReward",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction ((k : ℕ) : ℤ) - 2 * (K : ℤ) in VoteTrees.forestReward is integer subtraction in ℤ, not truncating natural subtraction."
+    },
+    {
+      "declaration": "VoteTrees.hardest_halfspace_size_law",
+      "kind": "division_operator",
+      "justification": "Real divisions in VoteTrees.hardest_halfspace_size_law divide by constant 2 or by (VoteTrees.treeSize (es k) (VoteTrees.vote (ds k) (ds k)) : ℝ), which is at least 1 for es k ≥ 0 by VoteTrees.one_le_treeSize."
+    },
+    {
+      "declaration": "VoteTrees.layerMean",
+      "kind": "division_operator",
+      "justification": "The real division by (d.choose j : ℝ) in VoteTrees.layerMean occurs inside the guard if j ≤ d, where d.choose j ≥ 1."
+    },
+    {
+      "declaration": "VoteTrees.leadUnit",
+      "kind": "division_operator",
+      "justification": "The real division by VoteTrees.parityFactor d in VoteTrees.leadUnit always has denominator 1 or 2, strictly positive for all d : ℕ."
+    },
+    {
+      "declaration": "VoteTrees.leading_factor",
+      "kind": "division_operator",
+      "justification": "Real divisions in VoteTrees.leading_factor divide by nonzero constants 2 and 4 or by VoteTrees.leadUnit d ε, which is strictly positive by VoteTrees.leadUnit_pos."
+    },
+    {
+      "declaration": "VoteTrees.leading_factor",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.leading_factor, ENNReal.toReal is applied to VoteTrees.windowCost K z only alongside the explicit proved conjunct VoteTrees.windowCost K z ≠ ⊤, so the ⊤ ↦ 0 junk value is ruled out."
+    },
+    {
+      "declaration": "VoteTrees.leading_factor",
+      "kind": "nat_truncating_sub",
+      "justification": "All subtractions in VoteTrees.leading_factor are real subtractions in ℝ, not truncating natural subtractions."
+    },
+    {
+      "declaration": "VoteTrees.log_size_law",
+      "kind": "division_operator",
+      "justification": "Real divisions 1 / 2 in VoteTrees.log_size_law have nonzero constant denominator 2."
+    },
+    {
+      "declaration": "VoteTrees.log_size_law",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.log_size_law, under d ≥ 1, 0 ≤ ε < 1 / 2, and VoteTrees.IsTargetClass C, VoteTrees.worstTreeSize C ε, VoteTrees.treeSize ε (VoteTrees.vote d d), VoteTrees.randSize ε (VoteTrees.vote d d), and 1 + VoteTrees.cosSq ε * d are all at least 1, so every Real.logb 2 argument is strictly positive."
+    },
+    {
+      "declaration": "VoteTrees.log_size_law",
+      "kind": "nat_truncating_sub",
+      "justification": "All subtractions in VoteTrees.log_size_law are real subtractions in ℝ, not truncating natural subtractions."
+    },
+    {
+      "declaration": "VoteTrees.mean",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.mean, G g is a probability in [0, 1] so G g ≠ ⊤ for ENNReal.toReal; under VoteTrees.IsRandomTree G, VoteTrees.finite_readOnce proves finite support and VoteTrees.mean_eq_sum equates the tsum to a finite sum."
+    },
+    {
+      "declaration": "VoteTrees.node_counts",
+      "kind": "division_operator",
+      "justification": "Real divisions by 2 ^ d and 2 ^ j in VoteTrees.node_counts always have strictly positive denominators ≥ 1."
+    },
+    {
+      "declaration": "VoteTrees.odd_ratio_limit",
+      "kind": "division_operator",
+      "justification": "Real divisions in VoteTrees.odd_ratio_limit divide by constant 2 or by (VoteTrees.treeSize ε (VoteTrees.vote d d) : ℝ), which is at least 1 for ε ≥ 0 by VoteTrees.one_le_treeSize."
+    },
+    {
+      "declaration": "VoteTrees.odd_ratio_limit",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in VoteTrees.odd_ratio_limit is real subtraction in ℝ, not truncating natural subtraction."
+    },
+    {
+      "declaration": "VoteTrees.odd_vote_depth",
+      "kind": "division_operator",
+      "justification": "The real division 1 / 2 in VoteTrees.odd_vote_depth has nonzero constant denominator 2."
+    },
+    {
+      "declaration": "VoteTrees.odd_vote_depth",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.odd_vote_depth, the argument 2 * (VoteTrees.centralIndex (VoteTrees.treeSize ε (VoteTrees.vote d d)) : ℝ) + 1 to Real.logb 2 is at least 1 and strictly positive."
+    },
+    {
+      "declaration": "VoteTrees.phase",
+      "kind": "division_operator",
+      "justification": "In VoteTrees.phase, natural division d / 2 intentionally computes ⌊d / 2⌋ and real divisions divide by nonzero constants 4 and 2."
+    },
+    {
+      "declaration": "VoteTrees.posFrac",
+      "kind": "division_operator",
+      "justification": "The real division by 2 ^ d in VoteTrees.posFrac always has strictly positive denominator 2 ^ d ≥ 1."
+    },
+    {
+      "declaration": "VoteTrees.prefixErr",
+      "kind": "division_operator",
+      "justification": "The real division by 2 ^ d in VoteTrees.prefixErr always has strictly positive denominator 2 ^ d ≥ 1."
+    },
+    {
+      "declaration": "VoteTrees.profile_criterion",
+      "kind": "division_operator",
+      "justification": "The real division 1 / 2 in VoteTrees.profile_criterion has nonzero constant denominator 2."
+    },
+    {
+      "declaration": "VoteTrees.profile_criterion",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtractions in VoteTrees.profile_criterion are real subtractions in ℝ, not truncating natural subtractions."
+    },
+    {
+      "declaration": "VoteTrees.randSize",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.randSize, Real.sInf is attained as a genuine minimum for d ≥ 1 and ε ≥ 0 (proved by VoteTrees.optima_attained)."
+    },
+    {
+      "declaration": "VoteTrees.restProb",
+      "kind": "division_operator",
+      "justification": "In VoteTrees.restProb, natural division (a + 1) / 2 intentionally computes ⌈a / 2⌉ and real division by 2 ^ s always has strictly positive denominator ≥ 1."
+    },
+    {
+      "declaration": "VoteTrees.rounding_bound",
+      "kind": "division_operator",
+      "justification": "The real division 1 / 2 in VoteTrees.rounding_bound has nonzero constant denominator 2."
+    },
+    {
+      "declaration": "VoteTrees.rounding_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction d - 1 in VoteTrees.rounding_bound is exact under the hypothesis 1 ≤ d."
+    },
+    {
+      "declaration": "VoteTrees.rounding_bound_sharp",
+      "kind": "division_operator",
+      "justification": "Real divisions in VoteTrees.rounding_bound_sharp divide by (d : ℝ) ≥ 1 (under 1 ≤ d), 2 ^ d ≥ 1, and constant 2."
+    },
+    {
+      "declaration": "VoteTrees.rounding_bound_sharp",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction d - 1 in VoteTrees.rounding_bound_sharp is exact under the hypothesis 1 ≤ d."
+    },
+    {
+      "declaration": "VoteTrees.sizeBound",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction j - 1 in VoteTrees.sizeBound is explicitly guarded by if j = 0 then 0 else VoteTrees.layerMean f (j - 1), so j ≥ 1 whenever j - 1 is evaluated."
+    },
+    {
+      "declaration": "VoteTrees.sizeScale",
+      "kind": "division_operator",
+      "justification": "In VoteTrees.sizeScale, 1 + VoteTrees.cosSq ε * d ≥ 1 for all d : ℕ and ε : ℝ, so √(1 + VoteTrees.cosSq ε * d) ≥ 1 is strictly positive."
+    },
+    {
+      "declaration": "VoteTrees.sizeScale",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.sizeScale, the argument 1 + VoteTrees.cosSq ε * d to Real.sqrt is at least 1 for all d : ℕ and ε : ℝ."
+    },
+    {
+      "declaration": "VoteTrees.stopCost",
+      "kind": "division_operator",
+      "justification": "The real division by 2 ^ d in VoteTrees.stopCost always has strictly positive denominator 2 ^ d ≥ 1."
+    },
+    {
+      "declaration": "VoteTrees.stopErr",
+      "kind": "division_operator",
+      "justification": "The real division by 2 ^ d in VoteTrees.stopErr always has strictly positive denominator 2 ^ d ≥ 1."
+    },
+    {
+      "declaration": "VoteTrees.stopErr",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction 1 - VoteTrees.stopPosterior f τ x in VoteTrees.stopErr is real subtraction in ℝ, not truncating natural subtraction."
+    },
+    {
+      "declaration": "VoteTrees.stopPosterior",
+      "kind": "division_operator",
+      "justification": "In VoteTrees.stopPosterior, y = x always belongs to the filtered denominator set {y | τ y = τ x ∧ VoteTrees.ones y (τ y) = VoteTrees.ones x (τ x)}, so the denominator cardinality is at least 1."
+    },
+    {
+      "declaration": "VoteTrees.treeSize",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.treeSize, Nat.sInf is attained as a genuine minimum for d ≥ 1 and ε ≥ 0 (proved by VoteTrees.optima_attained)."
+    },
+    {
+      "declaration": "VoteTrees.treeSize_eq_unrestricted",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.treeSize_eq_unrestricted, for ε ≥ 0 both Nat.sInf expressions are attained minima, while for ε < 0 both sets are empty and both Nat.sInf expressions equal 0, making the unrestricted-ε statement valid and strictly stronger."
+    },
+    {
+      "declaration": "VoteTrees.uniform_exponent",
+      "kind": "division_operator",
+      "justification": "Real divisions in VoteTrees.uniform_exponent divide by nonzero constant 2 and by (d : ℝ) ≥ 1 under 1 ≤ d."
+    },
+    {
+      "declaration": "VoteTrees.uniform_exponent",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.uniform_exponent, under 1 ≤ d, 0 ≤ ε < 1 / 2, and VoteTrees.IsTargetClass C, both VoteTrees.worstTreeSize C ε and VoteTrees.treeSize ε f are at least 1, so every Real.logb 2 argument is strictly positive."
+    },
+    {
+      "declaration": "VoteTrees.uniform_exponent",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction in VoteTrees.uniform_exponent is real subtraction in ℝ, not truncating natural subtraction."
+    },
+    {
+      "declaration": "VoteTrees.uniform_size_law",
+      "kind": "division_operator",
+      "justification": "The real division 1 / 2 in VoteTrees.uniform_size_law has nonzero constant denominator 2."
+    },
+    {
+      "declaration": "VoteTrees.vote",
+      "kind": "division_operator",
+      "justification": "The natural division (m + 1) / 2 in VoteTrees.vote intentionally computes ⌈m / 2⌉."
+    },
+    {
+      "declaration": "VoteTrees.vote_pair_comparison",
+      "kind": "division_operator",
+      "justification": "Real divisions in VoteTrees.vote_pair_comparison divide by constants 2, 3, 4, by 1 + 3 * VoteTrees.cosSq ε ≥ 1, by S (2 * m) (2 * m) ≥ 1 (under VoteTrees.IsVoteSize ε S and 0 < ε), and by (h : ℝ) ≥ 1 eventually along atTop."
+    },
+    {
+      "declaration": "VoteTrees.vote_pair_comparison",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction 2 * m - 1 in VoteTrees.vote_pair_comparison occurs inside Finset.Icc 1 h (where m ≥ 1) and inside eventually / frequently filters along atTop (where m ≥ 1 eventually), so 2 * m - 1 is exact."
+    },
+    {
+      "declaration": "VoteTrees.vote_size_fixed_error",
+      "kind": "division_operator",
+      "justification": "Real divisions in VoteTrees.vote_size_fixed_error divide by constant 2 and by √(d : ℝ) ≥ 1 under 1 ≤ d."
+    },
+    {
+      "declaration": "VoteTrees.vote_size_fixed_error",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.vote_size_fixed_error, the argument (d : ℝ) to Real.sqrt is at least 1 under 1 ≤ d."
+    },
+    {
+      "declaration": "VoteTrees.vote_stopping_formula",
+      "kind": "division_operator",
+      "justification": "The real division 1 / 2 in VoteTrees.vote_stopping_formula has nonzero constant denominator 2."
+    },
+    {
+      "declaration": "VoteTrees.windowCost",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.windowCost, iInf in ENNReal intentionally returns ⊤ when no feasible forest exists; VoteTrees.optima_attained proves attainment whenever VoteTrees.windowCost K z ≠ ⊤, and VoteTrees.leading_factor proves VoteTrees.windowCost K z ≠ ⊤ for |z| ≤ H and large K."
+    },
+    {
+      "declaration": "VoteTrees.worstDepthErr",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.worstDepthErr, Real.sSup is attained as a genuine maximum for d ≥ 1, VoteTrees.IsTargetClass C, and every r : ℕ (proved by VoteTrees.optima_attained)."
+    },
+    {
+      "declaration": "VoteTrees.worstRandSize",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.worstRandSize, Real.sSup is attained as a genuine maximum for d ≥ 1, VoteTrees.IsTargetClass C, and ε ≥ 0 (proved by VoteTrees.optima_attained)."
+    },
+    {
+      "declaration": "VoteTrees.worstTreeSize",
+      "kind": "junk_value_api",
+      "justification": "In VoteTrees.worstTreeSize, Nat.sSup is attained as a genuine maximum for d ≥ 1, VoteTrees.IsTargetClass C, and ε ≥ 0 (proved by VoteTrees.optima_attained)."
+    },
+    {
+      "declaration": "VoteTrees.worst_depth_error",
+      "kind": "division_operator",
+      "justification": "The real division by 2 ^ r in VoteTrees.worst_depth_error always has strictly positive denominator 2 ^ r ≥ 1."
+    },
+    {
+      "declaration": "VoteTrees.worst_depth_error",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction 1 - VoteTrees.restProb s (r + s) j in VoteTrees.worst_depth_error is real subtraction in ℝ, not truncating natural subtraction."
+    },
+    {
+      "declaration": "VoteTrees.zero_error_maximum",
+      "kind": "division_operator",
+      "justification": "The natural division (d + 1) / 2 in VoteTrees.zero_error_maximum intentionally computes ⌊(d + 1) / 2⌋."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "VoteTrees.worstTreeSize",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Leaf counts and the uniform size law\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as Nat.sSup (VoteTrees.treeSize ε '' C) in ℕ for arbitrary d : ℕ, C : Set ((Fin d → Bool) → Bool), and ε : ℝ. Carries no hypothesis on d, C, or ε, so Nat.sSup returns 0 if C is empty or the image is unbounded; VoteTrees.optima_attained proves attainment as IsGreatest for 1 ≤ d, VoteTrees.IsTargetClass C, and 0 ≤ ε."
+    },
+    {
+      "decl": "VoteTrees.treeSize",
+      "discipline": "stat-ml",
+      "canonical_reference": "O'Donnell, Analysis of Boolean Functions (Cambridge University Press, 2014), Section 3.2; stated in Section \"Leaf counts and the uniform size law\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as Nat.sInf {L | ∃ g : VoteTrees.DTree d, VoteTrees.DTree.ReadOnce g ∧ VoteTrees.err g f ≤ ε ∧ VoteTrees.DTree.leaves g = L} for arbitrary d : ℕ, ε : ℝ, and f. Carries no hypothesis on d or ε, so Nat.sInf returns 0 if the set is empty (for instance when ε < 0); VoteTrees.optima_attained proves attainment as IsLeast for 1 ≤ d and 0 ≤ ε."
+    },
+    {
+      "decl": "VoteTrees.DTree.leaves",
+      "discipline": "stat-ml",
+      "canonical_reference": "O'Donnell, Analysis of Boolean Functions (Cambridge University Press, 2014), Section 3.2; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Counts leaves of g : VoteTrees.DTree d in ℕ by structural recursion, returning 1 on VoteTrees.DTree.leaf and VoteTrees.DTree.leaves zero + VoteTrees.DTree.leaves one on VoteTrees.DTree.node. Assumes no hypothesis on d or g."
+    },
+    {
+      "decl": "VoteTrees.DTree",
+      "discipline": "stat-ml",
+      "canonical_reference": "Buhrman and de Wolf, \"Complexity Measures and Decision Tree Complexity: A Survey\", Theoretical Computer Science 288(1), 2002, Section 2; O'Donnell, Analysis of Boolean Functions (Cambridge University Press, 2014), Section 3.2; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Inductive type of finite rooted full binary decision trees parameterized by d : ℕ, with constructors VoteTrees.DTree.leaf (b : Bool) and VoteTrees.DTree.node (i : Fin d) (zero one : VoteTrees.DTree d). Imposes no hypothesis on d (at d = 0, Fin 0 is empty so only VoteTrees.DTree.leaf constructors exist)."
+    },
+    {
+      "decl": "VoteTrees.err",
+      "discipline": "stat-ml",
+      "canonical_reference": "Devroye, Györfi, and Lugosi, A Probabilistic Theory of Pattern Recognition (Springer, 1996), Chapter 2; O'Donnell, Analysis of Boolean Functions (Cambridge University Press, 2014), Chapter 1; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Real fraction ((Finset.univ.filter fun x : Fin d → Bool => VoteTrees.DTree.eval g x ≠ f x).card : ℝ) / 2 ^ d of uniform inputs on which g : VoteTrees.DTree d disagrees with f : (Fin d → Bool) → Bool. The denominator 2 ^ d is strictly positive for every d : ℕ, including d = 0, and no hypothesis is assumed on g or f."
+    },
+    {
+      "decl": "VoteTrees.DTree.eval",
+      "discipline": "stat-ml",
+      "canonical_reference": "Buhrman and de Wolf, \"Complexity Measures and Decision Tree Complexity: A Survey\", Theoretical Computer Science 288(1), 2002, Section 2; O'Donnell, Analysis of Boolean Functions (Cambridge University Press, 2014), Section 3.2; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Evaluates a tree g : VoteTrees.DTree d on x : Fin d → Bool by structural recursion, returning b at VoteTrees.DTree.leaf b and branching to VoteTrees.DTree.eval one x if x i = true else VoteTrees.DTree.eval zero x at VoteTrees.DTree.node i zero one. Assumes no hypothesis on d, g, or x."
+    },
+    {
+      "decl": "VoteTrees.DTree.ReadOnce",
+      "discipline": "stat-ml",
+      "canonical_reference": "Buhrman and de Wolf, \"Complexity Measures and Decision Tree Complexity: A Survey\", Theoretical Computer Science 288(1), 2002, Section 2; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on g : VoteTrees.DTree d defined recursively as True on VoteTrees.DTree.leaf and i ∉ VoteTrees.DTree.queries zero ∧ i ∉ VoteTrees.DTree.queries one ∧ VoteTrees.DTree.ReadOnce zero ∧ VoteTrees.DTree.ReadOnce one on VoteTrees.DTree.node i zero one, ruling out repeated queries along any root-to-leaf path while allowing the same coordinate on disjoint subtrees. Assumes no hypothesis on d."
+    },
+    {
+      "decl": "VoteTrees.DTree.queries",
+      "discipline": "stat-ml",
+      "canonical_reference": "Buhrman and de Wolf, \"Complexity Measures and Decision Tree Complexity: A Survey\", Theoretical Computer Science 288(1), 2002, Section 2; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Collects the Finset (Fin d) of coordinates queried anywhere in g : VoteTrees.DTree d, returning ∅ on VoteTrees.DTree.leaf and insert i (VoteTrees.DTree.queries zero ∪ VoteTrees.DTree.queries one) on VoteTrees.DTree.node i zero one. Assumes no hypothesis on d or g."
+    },
+    {
+      "decl": "VoteTrees.sizeScale",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"(B) Vote size and (C) worst halfspace size\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as (2 : ℝ) ^ (VoteTrees.cosSq ε * d) / √(1 + VoteTrees.cosSq ε * d) for arbitrary d : ℕ and ε : ℝ. Because VoteTrees.cosSq ε ≥ 0 and (d : ℝ) ≥ 0, 1 + VoteTrees.cosSq ε * d ≥ 1 so the square root and denominator are strictly positive for all inputs; carries no range hypothesis on d or ε."
+    },
+    {
+      "decl": "VoteTrees.cosSq",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"(B) Vote size and (C) worst halfspace size\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as Real.cos (Real.pi * ε) ^ 2 for any ε : ℝ. Carries no range hypothesis on ε (theorems such as VoteTrees.hardest_halfspace_size_law and VoteTrees.uniform_size_law assume 0 ≤ ε < 1 / 2)."
+    },
+    {
+      "decl": "VoteTrees.vote",
+      "discipline": "stat-ml",
+      "canonical_reference": "O'Donnell, Analysis of Boolean Functions (Cambridge University Press, 2014), Chapter 1 and Section 5.1; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as VoteTrees.threshold d m ((m + 1) / 2) for arbitrary d, m : ℕ using natural-number floor division (m + 1) / 2. Assumes no hypothesis 1 ≤ m or m ≤ d."
+    },
+    {
+      "decl": "VoteTrees.threshold",
+      "discipline": "stat-ml",
+      "canonical_reference": "O'Donnell, Analysis of Boolean Functions (Cambridge University Press, 2014), Section 5.1; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Maps d, m, k : ℕ and x : Fin d → Bool to decide (k ≤ VoteTrees.ones x m). Assumes no ordering hypothesis such as m ≤ d or k ≤ m + 1."
+    },
+    {
+      "decl": "VoteTrees.ones",
+      "discipline": "stat-ml",
+      "canonical_reference": "O'Donnell, Analysis of Boolean Functions (Cambridge University Press, 2014), Chapter 1; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as (Finset.univ.filter fun i : Fin d => (i : ℕ) < m ∧ x i = true).card in ℕ for any d, m : ℕ and x : Fin d → Bool. Assumes no hypothesis m ≤ d (when m ≥ d, all coordinates i : Fin d satisfy (i : ℕ) < m)."
+    },
+    {
+      "decl": "VoteTrees.IsHalfspace",
+      "discipline": "stat-ml",
+      "canonical_reference": "O'Donnell, Analysis of Boolean Functions (Cambridge University Press, 2014), Section 5.1; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on f : (Fin d → Bool) → Bool asserting ∃ (w : Fin d → ℝ) (θ : ℝ), ∀ x, f x = true ↔ θ ≤ ∑ i, if x i = true then w i else 0. Allows arbitrary d : ℕ (including d = 0), arbitrary real weights including all zeros, and arbitrary real threshold θ."
+    },
+    {
+      "decl": "VoteTrees.randSize",
+      "discipline": "stat-ml",
+      "canonical_reference": "Buhrman and de Wolf, \"Complexity Measures and Decision Tree Complexity: A Survey\", Theoretical Computer Science 288(1), 2002, Section 2; stated in Section \"Leaf counts and the uniform size law\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as Real.sInf {L | ∃ G : PMF (VoteTrees.DTree d), VoteTrees.IsRandomTree G ∧ VoteTrees.meanErr G f ≤ ε ∧ VoteTrees.meanLeaves G = L} for arbitrary d : ℕ, ε : ℝ, and f. Carries no hypothesis on d or ε, so Real.sInf returns 0 if the set is empty (for instance when ε < 0) or unbounded below; VoteTrees.optima_attained proves attainment as IsLeast for 1 ≤ d and 0 ≤ ε."
+    },
+    {
+      "decl": "VoteTrees.meanLeaves",
+      "discipline": "stat-ml",
+      "canonical_reference": "Buhrman and de Wolf, \"Complexity Measures and Decision Tree Complexity: A Survey\", Theoretical Computer Science 288(1), 2002, Section 2; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as VoteTrees.mean G (fun g => (VoteTrees.DTree.leaves g : ℝ)) for arbitrary d : ℕ and G : PMF (VoteTrees.DTree d). Carries no support-finiteness hypothesis on G or bound on d, inheriting the tsum behavior of VoteTrees.mean if non-summable (theorems such as VoteTrees.node_counts restrict G)."
+    },
+    {
+      "decl": "VoteTrees.mean",
+      "discipline": "stat-ml",
+      "canonical_reference": "Feller, An Introduction to Probability Theory and Its Applications, Vol. I (3rd ed., Wiley, 1968), Chapter IX; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as the real tsum ∑' g, (G g).toReal * F g for arbitrary G : PMF (VoteTrees.DTree d) and F : VoteTrees.DTree d → ℝ. Carries no summability or support-finiteness hypothesis, so Lean's tsum evaluates to 0 if the series is not summable (theorems such as VoteTrees.node_counts restrict G to finite-support distributions)."
+    },
+    {
+      "decl": "VoteTrees.meanErr",
+      "discipline": "stat-ml",
+      "canonical_reference": "Devroye, Györfi, and Lugosi, A Probabilistic Theory of Pattern Recognition (Springer, 1996), Chapter 2; Buhrman and de Wolf, \"Complexity Measures and Decision Tree Complexity: A Survey\", Theoretical Computer Science 288(1), 2002, Section 2; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as VoteTrees.mean G (fun g => VoteTrees.err g f) for arbitrary d : ℕ, G : PMF (VoteTrees.DTree d), and f : (Fin d → Bool) → Bool. Carries no support-finiteness hypothesis on G or bound on d, inheriting the tsum behavior of VoteTrees.mean if non-summable (theorems such as VoteTrees.optima_attained restrict G)."
+    },
+    {
+      "decl": "VoteTrees.IsRandomTree",
+      "discipline": "stat-ml",
+      "canonical_reference": "Buhrman and de Wolf, \"Complexity Measures and Decision Tree Complexity: A Survey\", Theoretical Computer Science 288(1), 2002, Section 2; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on G : PMF (VoteTrees.DTree d) requiring ∀ g ∈ G.support, VoteTrees.DTree.ReadOnce g, representing discrete probability distributions over read-once trees on Fin d. Assumes no hypothesis on d."
+    },
+    {
+      "decl": "VoteTrees.baseLevel",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"(B) Vote size and (C) worst halfspace size\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as ⌊((d / 2 : ℕ) : ℝ) * VoteTrees.cosSq ε⌋₊ in ℕ for arbitrary d : ℕ and ε : ℝ, using natural-number floor division d / 2 and Nat.floor. Carries no range hypothesis on d or ε."
+    },
+    {
+      "decl": "VoteTrees.arcLevel",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"(B) Vote size and (C) worst halfspace size\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as Nat.sInf {i | 1 - 2 * ε ≤ VoteTrees.arcMass (d / 2) i} in ℕ for arbitrary d : ℕ and ε : ℝ, using natural floor division d / 2. Carries no hypothesis on d or ε, so Nat.sInf would return 0 if the set were empty; VoteTrees.finite_size_bounds assumes 1 ≤ d and 0 ≤ ε < 1 / 2 and proves IsLeast."
+    },
+    {
+      "decl": "VoteTrees.arcMass",
+      "discipline": "stat-ml",
+      "canonical_reference": "Feller, An Introduction to Probability Theory and Its Applications, Vol. I (3rd ed., Wiley, 1968), Chapter III, Section 4; stated in Section \"(B) Vote size and (C) worst halfspace size\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as ∑ j ∈ Finset.range i, VoteTrees.centralProb j * VoteTrees.centralProb (m - j) for arbitrary m, i : ℕ. Uses truncating natural subtraction m - j, which saturates to 0 whenever j > m (so i > m + 1 is permitted by the definition and sums extra terms with m - j = 0); VoteTrees.finite_size_bounds evaluates it at i = d / 2 + 1 and proves VoteTrees.arcLevel d ε ≤ d / 2 + 1."
+    },
+    {
+      "decl": "VoteTrees.centralProb",
+      "discipline": "stat-ml",
+      "canonical_reference": "Feller, An Introduction to Probability Theory and Its Applications, Vol. I (3rd ed., Wiley, 1968), Chapter III, Section 3; stated in Section \"(B) Vote size and (C) worst halfspace size\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as (j.centralBinom : ℝ) / 4 ^ j for arbitrary j : ℕ. The denominator 4 ^ j is strictly positive for all j : ℕ."
+    },
+    {
+      "decl": "VoteTrees.IsTargetClass",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Leaf counts and the uniform size law\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on C : Set ((Fin d → Bool) → Bool) defined as the disjunction C = {f | VoteTrees.IsHalfspace f} ∨ C = {f | VoteTrees.HasAdmissibleOrder f}. Assumes no hypothesis on d."
+    },
+    {
+      "decl": "VoteTrees.HasAdmissibleOrder",
+      "discipline": "stat-ml",
+      "canonical_reference": "Crama and Hammer, Boolean Functions: Theory, Algorithms, and Applications (Cambridge University Press, 2011), Chapter 8; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on f : (Fin d → Bool) → Bool asserting ∃ (σ : Equiv.Perm (Fin d)) (c : Fin d → Bool), VoteTrees.IsAdmissible f σ c. Assumes no hypothesis on d."
+    },
+    {
+      "decl": "VoteTrees.IsAdmissible",
+      "discipline": "stat-ml",
+      "canonical_reference": "Crama and Hammer, Boolean Functions: Theory, Algorithms, and Applications (Cambridge University Press, 2011), Chapter 8; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on f : (Fin d → Bool) → Bool, σ : Equiv.Perm (Fin d), and c : Fin d → Bool defined as VoteTrees.IsOrderedMonotone (fun y => f (VoteTrees.recode σ c y)). Assumes no hypothesis on d."
+    },
+    {
+      "decl": "VoteTrees.recode",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Setting\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Maps σ : Equiv.Perm (Fin d), c : Fin d → Bool, and y : Fin d → Bool to fun i => xor (y (σ.symm i)) (c i), applying coordinate permutation and bit complementation for any d : ℕ."
+    },
+    {
+      "decl": "VoteTrees.IsOrderedMonotone",
+      "discipline": "stat-ml",
+      "canonical_reference": "Crama and Hammer, Boolean Functions: Theory, Algorithms, and Applications (Cambridge University Press, 2011), Chapter 8; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on f : (Fin d → Bool) → Bool requiring Monotone f (with respect to coordinatewise false ≤ true) and ∀ i j : Fin d, i < j → ∀ x, f (Function.update (Function.update x i false) j true) ≤ f (Function.update (Function.update x i true) j false). Assumes no hypothesis on d."
+    },
+    {
+      "decl": "VoteTrees.stopCost",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"(B) Vote size and (C) worst halfspace size\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as (∑ x, (2 : ℝ) ^ τ x) / 2 ^ d for arbitrary d : ℕ and τ : (Fin d → Bool) → ℕ. The denominator 2 ^ d is strictly positive for every d : ℕ, and no hypothesis on τ is assumed (VoteTrees.vote_stopping_formula restricts τ)."
+    },
+    {
+      "decl": "VoteTrees.stopErr",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"(B) Vote size and (C) worst halfspace size\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as (∑ x, min (VoteTrees.stopPosterior f τ x) (1 - VoteTrees.stopPosterior f τ x)) / 2 ^ d for arbitrary d : ℕ, f, and τ. The denominator 2 ^ d is strictly positive for every d : ℕ, and no hypothesis on τ is assumed (VoteTrees.vote_stopping_formula restricts τ)."
+    },
+    {
+      "decl": "VoteTrees.stopPosterior",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"(B) Vote size and (C) worst halfspace size\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Ratio of cardinalities of {y : Fin d → Bool | (τ y = τ x ∧ VoteTrees.ones y (τ y) = VoteTrees.ones x (τ x)) ∧ f y = true} and {y : Fin d → Bool | τ y = τ x ∧ VoteTrees.ones y (τ y) = VoteTrees.ones x (τ x)} cast to ℝ, for arbitrary d : ℕ, f, τ, and x. Because y = x always belongs to the denominator set, the denominator is at least 1 for all τ without any stopping-rule hypothesis."
+    },
+    {
+      "decl": "VoteTrees.IsStoppingRule",
+      "discipline": "stat-ml",
+      "canonical_reference": "Durrett, Probability: Theory and Examples (5th ed., Cambridge University Press, 2019), Chapter 4; stated in Section \"(B) Vote size and (C) worst halfspace size\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on τ : (Fin d → Bool) → ℕ requiring (∀ x, τ x ≤ d) ∧ ∀ x y, (∀ i : Fin d, (i : ℕ) < τ x → y i = x i) → τ y = τ x. Assumes no hypothesis on d."
+    },
+    {
+      "decl": "VoteTrees.sizeBound",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"(A) Zero error\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Sums (VoteTrees.layerMean f j - if j = 0 then 0 else VoteTrees.layerMean f (j - 1)) * ((d + 1).choose j : ℝ) over j ∈ Finset.range (d + 2) for any d : ℕ and f. Natural subtraction j - 1 is guarded by if j = 0 then 0; assumes no hypothesis on d or monotonicity of f (VoteTrees.zero_error_bound assumes 1 ≤ d and Monotone f)."
+    },
+    {
+      "decl": "VoteTrees.layerMean",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"(A) Zero error\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Returns ((Finset.univ.filter fun x : Fin d → Bool => VoteTrees.ones x d = j ∧ f x = true).card : ℝ) / (d.choose j : ℝ) when j ≤ d, and 1 when j > d, for any d, j : ℕ and f. Inside the j ≤ d branch, d.choose j ≥ 1 is always nonzero; assumes no monotonicity hypothesis on f."
+    },
+    {
+      "decl": "VoteTrees.IsCentral",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"(A) Zero error\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on f : (Fin d → Bool) → Bool defined as f = VoteTrees.threshold d d ((d + 1) / 2) ∨ f = VoteTrees.threshold d d (d / 2 + 1) using natural-number floor division. Assumes no hypothesis on d (VoteTrees.zero_error_maximum assumes 1 ≤ d)."
+    },
+    {
+      "decl": "VoteTrees.posFrac",
+      "discipline": "stat-ml",
+      "canonical_reference": "O'Donnell, Analysis of Boolean Functions (Cambridge University Press, 2014), Chapter 1; stated in Section \"Profile theorem\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Real fraction ((Finset.univ.filter fun x : Fin d → Bool => f x = true).card : ℝ) / 2 ^ d for any d : ℕ and f : (Fin d → Bool) → Bool. The denominator 2 ^ d is strictly positive for all d : ℕ, including d = 0."
+    },
+    {
+      "decl": "VoteTrees.ProfileLE",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Setting\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Conjunction VoteTrees.meanErr F f ≤ VoteTrees.meanErr G h ∧ ∀ j < d, VoteTrees.meanSplits F j ≤ VoteTrees.meanSplits G j for F, G : PMF (VoteTrees.DTree d) and f, h : (Fin d → Bool) → Bool. Assumes no hypothesis on d, F, G, f, or h."
+    },
+    {
+      "decl": "VoteTrees.meanSplits",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Setting\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as VoteTrees.mean G (fun g => (VoteTrees.DTree.splitsAt g j : ℝ)) for arbitrary d, j : ℕ and G : PMF (VoteTrees.DTree d). Carries no support-finiteness hypothesis on G or bound on d or j, inheriting the tsum behavior of VoteTrees.mean if non-summable (theorems such as VoteTrees.node_counts restrict G)."
+    },
+    {
+      "decl": "VoteTrees.DTree.splitsAt",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Setting\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Counts internal nodes of g : VoteTrees.DTree d at depth j : ℕ by structural recursion, returning 0 on VoteTrees.DTree.leaf, 1 on VoteTrees.DTree.node at j = 0, and VoteTrees.DTree.splitsAt zero j + VoteTrees.DTree.splitsAt one j at j + 1. Accepts any d : ℕ and any j : ℕ, including j ≥ d."
+    },
+    {
+      "decl": "VoteTrees.IsRandomOrderedTree",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Setting\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on σ : Equiv.Perm (Fin d) and G : PMF (VoteTrees.DTree d) requiring ∀ g ∈ G.support, VoteTrees.DTree.OrderedFrom σ g 0. Assumes no hypothesis on d."
+    },
+    {
+      "decl": "VoteTrees.DTree.OrderedFrom",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Setting\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on σ : Equiv.Perm (Fin d), g : VoteTrees.DTree d, and j : ℕ defined as True on VoteTrees.DTree.leaf and ((σ.symm i : Fin d) : ℕ) = j ∧ VoteTrees.DTree.OrderedFrom σ zero (j + 1) ∧ VoteTrees.DTree.OrderedFrom σ one (j + 1) on VoteTrees.DTree.node i zero one. Accepts any d, j : ℕ; when j ≥ d no Fin d satisfies ((σ.symm i : Fin d) : ℕ) = j, so only leaves satisfy it."
+    },
+    {
+      "decl": "VoteTrees.centralIndex",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Comparison to the vote at each error\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as Nat.sInf {j | x ≤ (j.centralBinom : ℝ)} in ℕ for arbitrary x : ℝ, returning 0 whenever x ≤ 1; assumes no lower bound on x (VoteTrees.centralIndex_isLeast proves IsLeast for every x : ℝ)."
+    },
+    {
+      "decl": "VoteTrees.voteBudget",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Comparison to the vote at each error\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as VoteTrees.parityFactor d * VoteTrees.randSize ε (VoteTrees.vote d d) in ℝ for arbitrary d : ℕ and ε : ℝ. Carries no hypothesis on d or ε, inheriting the sInf behavior of VoteTrees.randSize when ε < 0; VoteTrees.comparison_to_vote and VoteTrees.additive_term_expansion assume 1 ≤ d and 0 ≤ ε < 1 / 2."
+    },
+    {
+      "decl": "VoteTrees.parityFactor",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Comparison to the vote at each error\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as if Odd d then 1 else 2 in ℝ for arbitrary d : ℕ, including d = 0 where it returns 2."
+    },
+    {
+      "decl": "VoteTrees.worstRandSize",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Leaf counts and the uniform size law\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as Real.sSup (VoteTrees.randSize ε '' C) in ℝ for arbitrary d : ℕ, C : Set ((Fin d → Bool) → Bool), and ε : ℝ. Carries no hypothesis on d, C, or ε, so Real.sSup returns 0 if C is empty or unbounded above; VoteTrees.optima_attained proves attainment as IsGreatest for 1 ≤ d, VoteTrees.IsTargetClass C, and 0 ≤ ε."
+    },
+    {
+      "decl": "VoteTrees.DTree.depth",
+      "discipline": "stat-ml",
+      "canonical_reference": "Buhrman and de Wolf, \"Complexity Measures and Decision Tree Complexity: A Survey\", Theoretical Computer Science 288(1), 2002, Section 2; O'Donnell, Analysis of Boolean Functions (Cambridge University Press, 2014), Section 3.2; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes the maximum root-to-leaf depth of g : VoteTrees.DTree d in ℕ by structural recursion, returning 0 on VoteTrees.DTree.leaf and max (VoteTrees.DTree.depth zero) (VoteTrees.DTree.depth one) + 1 on VoteTrees.DTree.node. Assumes no hypothesis on d or g."
+    },
+    {
+      "decl": "VoteTrees.windowCost",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Leading factor for votes away from the endpoints\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as the ENNReal infimum ⨅ μ, ⨅ (_ : VoteTrees.IsWindowForest K μ ∧ (K : ℝ) + z ≤ VoteTrees.forestReward K μ), ENNReal.ofReal (VoteTrees.forestCost K μ) for arbitrary K : ℕ and z : ℝ. Returns ⊤ when no feasible μ exists and ENNReal.ofReal clamps nonpositive reals to 0; VoteTrees.optima_attained proves attainment whenever VoteTrees.windowCost K z ≠ ⊤, and VoteTrees.leading_factor proves finiteness for |z| ≤ H and large K."
+    },
+    {
+      "decl": "VoteTrees.forestCost",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Leading factor for votes away from the endpoints\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as (∑ k, VoteTrees.mean (μ k) fun g => ∑ j ∈ Finset.range (4 * K + 1), (VoteTrees.DTree.splitsAt g j : ℝ)) / 4 ^ K for arbitrary K : ℕ and μ. The denominator 4 ^ K is strictly positive for every K : ℕ; assumes no hypothesis on μ, inheriting the tsum behavior of VoteTrees.mean if non-summable (VoteTrees.windowCost restricts μ)."
+    },
+    {
+      "decl": "VoteTrees.forestReward",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Leading factor for votes away from the endpoints\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as (∑ k, VoteTrees.mean (μ k) fun g => VoteTrees.DTree.zeroReward K g 0 (2 * (((k : ℕ) : ℤ) - 2 * (K : ℤ)))) / 4 ^ K for arbitrary K : ℕ and μ. Uses integer subtraction in ℤ and strictly positive denominator 4 ^ K; assumes no hypothesis on μ, inheriting the tsum behavior of VoteTrees.mean if non-summable (VoteTrees.windowCost restricts μ)."
+    },
+    {
+      "decl": "VoteTrees.DTree.zeroReward",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Leading factor for votes away from the endpoints\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Structural recursion on VoteTrees.DTree d taking K, j : ℕ and s : ℤ, returning 0 on VoteTrees.DTree.leaf and adding (if s = 0 ∧ Even j then (4 : ℝ) ^ ((K : ℤ) - ((j / 2 : ℕ) : ℤ)) else 0) plus VoteTrees.DTree.zeroReward K zero (j + 1) (s - 1) and VoteTrees.DTree.zeroReward K one (j + 1) (s + 1) on VoteTrees.DTree.node _ zero one. Uses integer subtraction in the exponent and natural division j / 2 (exact under Even j), with no depth or ordering hypothesis on the tree."
+    },
+    {
+      "decl": "VoteTrees.IsWindowForest",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Leading factor for votes away from the endpoints\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on K : ℕ and μ : Fin (4 * K + 1) → PMF (VoteTrees.DTree (4 * K + 1)) requiring ∀ k, VoteTrees.IsRandomOrderedTree 1 (μ k). Assumes no positivity hypothesis on K, permitting K = 0."
+    },
+    {
+      "decl": "VoteTrees.phase",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Leading factor for votes away from the endpoints\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as Int.fract (((d / 2 : ℕ) : ℝ) * VoteTrees.cosSq ε) + 1 / 4 + VoteTrees.cosSq ε / 2 for arbitrary d : ℕ and ε : ℝ, using natural-number floor division d / 2. Carries no range hypothesis on d or ε (VoteTrees.leading_factor assumes 0 < a ≤ ε ≤ b < 1 / 2)."
+    },
+    {
+      "decl": "VoteTrees.leadUnit",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Leading factor for votes away from the endpoints\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as ((VoteTrees.baseLevel d ε).centralBinom : ℝ) / VoteTrees.parityFactor d for arbitrary d : ℕ and ε : ℝ. The denominator VoteTrees.parityFactor d is 1 or 2 for every d : ℕ; carries no range hypothesis on d or ε."
+    },
+    {
+      "decl": "VoteTrees.IsVoteSize",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Leading factor for votes away from the endpoints\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on ε : ℝ and S : ℕ → ℕ → ℝ defined as (S = fun d a => (VoteTrees.treeSize ε (VoteTrees.vote d a) : ℝ)) ∨ S = fun d a => VoteTrees.randSize ε (VoteTrees.vote d a). Carries no range hypothesis on ε (VoteTrees.vote_pair_comparison assumes 0 < ε < 1 / 2)."
+    },
+    {
+      "decl": "VoteTrees.prefixErr",
+      "discipline": "stat-ml",
+      "canonical_reference": "Devroye, Györfi, and Lugosi, A Probabilistic Theory of Pattern Recognition (Springer, 1996), Chapter 2; stated in Section \"Exact depth law for both parities\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Real fraction ((Finset.univ.filter fun x : Fin d → Bool => VoteTrees.prefixRule σ r f x ≠ f x).card : ℝ) / 2 ^ d for arbitrary d, r : ℕ, σ, and f. The denominator 2 ^ d is strictly positive for every d : ℕ, and no hypothesis r ≤ d is assumed."
+    },
+    {
+      "decl": "VoteTrees.prefixRule",
+      "discipline": "stat-ml",
+      "canonical_reference": "Devroye, Györfi, and Lugosi, A Probabilistic Theory of Pattern Recognition (Springer, 1996), Chapter 2; stated in Section \"Exact depth law for both parities\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Returns decide ((Finset.univ.filter fun y => ∀ k : Fin d, (k : ℕ) < r → y (σ k) = x (σ k)).card ≤ 2 * (Finset.univ.filter fun y => (∀ k : Fin d, (k : ℕ) < r → y (σ k) = x (σ k)) ∧ f y = true).card) for arbitrary d, r : ℕ, σ, f, and x. Assumes no hypothesis on d, r, σ, or f (VoteTrees.depth_law assumes 1 ≤ d, r ≤ d, and admissibility)."
+    },
+    {
+      "decl": "VoteTrees.depthErr",
+      "discipline": "stat-ml",
+      "canonical_reference": "O'Donnell, Analysis of Boolean Functions (Cambridge University Press, 2014), Section 3.2; stated in Section \"Exact depth law for both parities\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as Real.sInf {e | ∃ g : VoteTrees.DTree d, VoteTrees.DTree.ReadOnce g ∧ VoteTrees.DTree.depth g ≤ r ∧ VoteTrees.err g f = e} for arbitrary d, r : ℕ and f. Carries no hypothesis on d or r ≤ d; VoteTrees.optima_attained proves attainment as IsLeast for 1 ≤ d and every r : ℕ."
+    },
+    {
+      "decl": "VoteTrees.restProb",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Exact depth law for both parities\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as (∑ i ∈ (Finset.range (s + 1)).filter fun i => (a + 1) / 2 ≤ i + j, (s.choose i : ℝ)) / 2 ^ s for arbitrary s, a, j : ℕ, using natural-number floor division (a + 1) / 2. The denominator 2 ^ s is strictly positive for every s : ℕ; carries no parity or ordering hypothesis on s, a, j (VoteTrees.worst_depth_error assumes Odd s and a = r + s)."
+    },
+    {
+      "decl": "VoteTrees.worstDepthErr",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Section \"Exact depth law for both parities\" of the write-up).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defined as Real.sSup (VoteTrees.depthErr r '' C) in ℝ for arbitrary d, r : ℕ and C : Set ((Fin d → Bool) → Bool). Carries no hypothesis on d, C, or r, so Real.sSup returns 0 if C is empty or unbounded above; VoteTrees.optima_attained proves attainment as IsGreatest for 1 ≤ d, VoteTrees.IsTargetClass C, and every r : ℕ."
+    },
+    {
+      "decl": "VoteTrees.DTree.asked",
+      "discipline": "stat-ml",
+      "canonical_reference": "Buhrman and de Wolf, \"Complexity Measures and Decision Tree Complexity: A Survey\", Theoretical Computer Science 288(1), 2002, Section 2; stated in Section \"Setting\" of the write-up.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Counts the number of queries performed by g : VoteTrees.DTree d on input x : Fin d → Bool in ℕ by structural recursion, returning 0 on VoteTrees.DTree.leaf and (if x i = true then VoteTrees.DTree.asked one x else VoteTrees.DTree.asked zero x) + 1 on VoteTrees.DTree.node i zero one. Assumes no hypothesis on d, g, or x."
+    }
+  ],
+  "shipped_source_files": 41
+}

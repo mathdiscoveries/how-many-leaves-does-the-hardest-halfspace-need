@@ -1,0 +1,568 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "9a752f64a6a19274c76b011202d5d110d2aef9c93dc42a01b617ec1413f35924",
+    "lake-manifest.json": "8c0d2134a9dc74b33a01c83baa76ecc4ced6d16747d583fd5bb38e0a291e40fc",
+    "lakefile.toml": "6a57c8130731f907e799033f7ca64c0f7c017efb514f33fd0581345bb18570d6",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "5828f6ffdca94758f66823f74d29bcca8b5685b9833965d22b6b59a13e1424fd",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "VoteTrees.IsCentral",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.additive_term_expansion",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.additive_term_expansion",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.arcLevel",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.arcLevel",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.arcMass",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "VoteTrees.baseLevel",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.centralIndex",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.centralProb",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.comparison_to_vote",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.comparison_to_vote",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "VoteTrees.depthErr",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.err",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.even_factor_sharp",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.even_factor_sharp",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "VoteTrees.finite_size_bounds",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.finite_size_bounds",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "VoteTrees.forestCost",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.forestReward",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.hardest_halfspace_size_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.layerMean",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.leadUnit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.leading_factor",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.leading_factor",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.log_size_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.log_size_law",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.mean",
+        "details": [
+          "ENNReal.toReal",
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.node_counts",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.odd_ratio_limit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.odd_vote_depth",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.odd_vote_depth",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.phase",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.posFrac",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.prefixErr",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.profile_criterion",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.randSize",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.restProb",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.rounding_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.rounding_bound",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "VoteTrees.rounding_bound_sharp",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.rounding_bound_sharp",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "VoteTrees.sizeBound",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "VoteTrees.sizeScale",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.sizeScale",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.stopCost",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.stopErr",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.stopPosterior",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.treeSize",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.treeSize_eq_unrestricted",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.uniform_exponent",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.uniform_exponent",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.uniform_size_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.vote",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.vote_pair_comparison",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.vote_pair_comparison",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "VoteTrees.vote_size_fixed_error",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.vote_size_fixed_error",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.vote_stopping_formula",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.windowCost",
+        "details": [
+          "iInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.worstDepthErr",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.worstRandSize",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.worstTreeSize",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "VoteTrees.worst_depth_error",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "VoteTrees.zero_error_maximum",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "VoteTrees.additive_term_expansion": "True",
+      "VoteTrees.comparison_to_vote": "∃ (d : ℕ) (_ : 1 ≤ d) (ε : ℝ) (_ : 0 ≤ ε) (_ : ε < 1 / 2) (C : Set ((Fin d → Bool) → Bool)) (_ : VoteTrees.IsTargetClass C), True",
+      "VoteTrees.depth_law": "∃ (d : ℕ) (_ : 1 ≤ d) (f : (Fin d → Bool) → Bool) (σ : Equiv.Perm (Fin d)) (c : Fin d → Bool) (_ : VoteTrees.IsAdmissible f σ c) (r : ℕ) (_ : r ≤ d), True",
+      "VoteTrees.even_factor_sharp": "∃ (m : ℕ) (_ : 1 ≤ m), True",
+      "VoteTrees.exists_ordered_tree": "∃ (d : ℕ) (_ : 1 ≤ d) (f : (Fin d → Bool) → Bool) (σ : Equiv.Perm (Fin d)) (c : Fin d → Bool) (_ : VoteTrees.IsAdmissible f σ c) (g : VoteTrees.DTree d) (_ : g.ReadOnce), True",
+      "VoteTrees.finite_size_bounds": "∃ (d : ℕ) (_ : 1 ≤ d) (ε : ℝ) (_ : 0 ≤ ε) (_ : ε < 1 / 2) (C : Set ((Fin d → Bool) → Bool)) (_ : VoteTrees.IsTargetClass C), True",
+      "VoteTrees.halfspace_admissible": "∃ (d : ℕ) (f : (Fin d → Bool) → Bool) (w : Fin d → ℝ) (θ : ℝ) (_ : ∀ (x : Fin d → Bool), f x = true ↔ θ ≤ ∑ i : Fin d, if x i = true then w i else 0) (σ : Equiv.Perm (Fin d)) (_ : ∀ (i j : Fin d), i ≤ j → |w (σ j)| ≤ |w (σ i)|), True",
+      "VoteTrees.hardest_halfspace_size_law": "True",
+      "VoteTrees.leading_factor": "True",
+      "VoteTrees.log_size_law": "True",
+      "VoteTrees.node_counts": "∃ (d : ℕ), True",
+      "VoteTrees.odd_ratio_limit": "True",
+      "VoteTrees.odd_vote_depth": "∃ (d : ℕ) (_ : Odd d) (ε : ℝ) (_ : 0 ≤ ε) (_ : ε < 1 / 2), True",
+      "VoteTrees.odd_vote_transfer": "∃ (d : ℕ) (_ : Odd d) (f : (Fin d → Bool) → Bool) (σ : Equiv.Perm (Fin d)) (c : Fin d → Bool) (_ : VoteTrees.IsAdmissible f σ c) (G : PMF (VoteTrees.DTree d)) (_ : VoteTrees.IsRandomTree G), True",
+      "VoteTrees.optima_attained": "∃ (d : ℕ) (_ : 1 ≤ d), True",
+      "VoteTrees.profile_criterion": "∃ (d : ℕ) (_ : 1 ≤ d) (f : (Fin d → Bool) → Bool) (σ : Equiv.Perm (Fin d)) (c : Fin d → Bool) (_ : VoteTrees.IsAdmissible f σ c) (k : ℕ) (_ : k ≤ d + 1), True",
+      "VoteTrees.rounding_bound": "∃ (d : ℕ) (_ : 1 ≤ d) (ε : ℝ) (_ : 0 ≤ ε) (_ : ε < 1 / 2) (f : (Fin d → Bool) → Bool) (_ : VoteTrees.HasAdmissibleOrder f), True",
+      "VoteTrees.rounding_bound_sharp": "∃ (d : ℕ) (_ : 1 ≤ d), True",
+      "VoteTrees.treeSize_eq_unrestricted": "∃ (d : ℕ) (ε : ℝ) (f : (Fin d → Bool) → Bool), True",
+      "VoteTrees.uniform_exponent": "∃ (δ : ℝ) (_ : 0 < δ), True",
+      "VoteTrees.uniform_size_law": "True",
+      "VoteTrees.vote_pair_comparison": "∃ (ε : ℝ) (_ : 0 < ε) (_ : ε < 1 / 2) (S : ℕ → ℕ → ℝ) (_ : VoteTrees.IsVoteSize ε S), True",
+      "VoteTrees.vote_size_fixed_error": "∃ (ε : ℝ) (_ : 0 < ε) (_ : ε < 1 / 2), True",
+      "VoteTrees.vote_stopping_formula": "∃ (d : ℕ) (_ : 1 ≤ d) (ε : ℝ) (_ : 0 ≤ ε) (_ : ε < 1 / 2), True",
+      "VoteTrees.worst_depth_error": "∃ (d : ℕ) (_ : 1 ≤ d) (C : Set ((Fin d → Bool) → Bool)) (_ : VoteTrees.IsTargetClass C), True",
+      "VoteTrees.zero_error_bound": "∃ (d : ℕ) (_ : 1 ≤ d) (f : (Fin d → Bool) → Bool) (_ : Monotone f), True",
+      "VoteTrees.zero_error_maximum": "∃ (d : ℕ) (_ : 1 ≤ d) (C : Set ((Fin d → Bool) → Bool)) (_ : VoteTrees.IsTargetClass C), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "VoteTrees.additive_term_expansion": "5001b24294498372c06a97d078f787947297eca877570ad82430966b8a8f9d38",
+      "VoteTrees.comparison_to_vote": "91b1e06f8d9a1712151291ec8912e2d6b54c8fa68205c31fcf121f58729620a9",
+      "VoteTrees.depth_law": "5b13c2ceef4383f7c395940dad356a3ac667866bf2b0efd1d4a0ccd84f7ca6e1",
+      "VoteTrees.even_factor_sharp": "b8d3430b2438a0feab3db764f98ee815b6c44d4c663eea097823a984ae27d8bb",
+      "VoteTrees.exists_ordered_tree": "d19dd8b4ce3a9fdbd80a6a6762c4962a9fc183d0530304ef6d1a01ff5c011623",
+      "VoteTrees.finite_size_bounds": "9e21ede7a809e2298f80724df66a6860bae4690c2e5583ecd24030a7c4fc792d",
+      "VoteTrees.halfspace_admissible": "1362f302152945ea5a2a36860c4d44a5c0cab1aa851a81954d209fc12fa8c83e",
+      "VoteTrees.hardest_halfspace_size_law": "5699eeb8168c48a4ae595de89c584d121670237228f66438c211599a0dbb6e8d",
+      "VoteTrees.leading_factor": "cfd692e222eeafac15a00be0b6bc685810b065865435f2f4ebaf6f3379d64638",
+      "VoteTrees.log_size_law": "babf0c41bcf764623135c7091862c3e85f0c769dbe5311a699d80e4dd6c61e6f",
+      "VoteTrees.node_counts": "39314d1021158b1a0ceb25bc63f6958956a413674a1f6c77fb3c55149e534369",
+      "VoteTrees.odd_ratio_limit": "8a0b59313f6fa6eb7403552a04abc8ab72db1e486be48ac9084ad597174473e0",
+      "VoteTrees.odd_vote_depth": "d4d1da523057c922f544dcc80240489d58ab3389962d96ec3987ac4bf9ef0fad",
+      "VoteTrees.odd_vote_transfer": "8416fc39c22fcc731c247990551e76d9093a8ea6776f38d9dcc46ffa02858636",
+      "VoteTrees.optima_attained": "15fc717e9e0a4c3fd9cd33250fbf57078c6b34857d719a45813216ef105a637f",
+      "VoteTrees.profile_criterion": "7d88415db01e36596e4dac5183be45b8acf9bab311c67fd5941576dde835b6bf",
+      "VoteTrees.rounding_bound": "848901a219ca97c5fd087b5dd0deb38f948d1e367154e909354d334e2163cb53",
+      "VoteTrees.rounding_bound_sharp": "4699e42f5e85b2be62d61278a299e1deaefc9c3e4847df547c4d000ee03257a6",
+      "VoteTrees.treeSize_eq_unrestricted": "a94d712fc0f3df30be814356c915cd113446fc00814f7681af9afde437388c92",
+      "VoteTrees.uniform_exponent": "a0eab5da27071640d9d2f23a8d213f8883bf7c224b0b6c9ce7591172378e6428",
+      "VoteTrees.uniform_size_law": "acb27cd184c4efc6e40d5ddbadcd905c6ee41109a476de683dfa8ff9670e6da6",
+      "VoteTrees.vote_pair_comparison": "444aa16eccdec368feb2b13f23d2ce061b79c5831be29e65e0e091acbad0ddeb",
+      "VoteTrees.vote_size_fixed_error": "e2b3937e2a3f71547e997f761072d9c53ea96c6c25475a8726b278b5d1dea258",
+      "VoteTrees.vote_stopping_formula": "70c8f113d85e45fce5965794f2e23016a0e39f1e386f37e875b216b89605189a",
+      "VoteTrees.worst_depth_error": "383e8cefa1246f8877965a531df81ea333d0bf133e9d06ffcd7516d640fe2b89",
+      "VoteTrees.zero_error_bound": "bb423f0d05cf4982a99aa211da254eb23b98c0cb87c8a96c2687dd97ab5fa1c7",
+      "VoteTrees.zero_error_maximum": "b6922a42e80a6d78e8357c990e54dfcabd08263c2e8a04f059f8b66a8a6345b4"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "UniformDecisionTreeSizeLawHardest"
+}

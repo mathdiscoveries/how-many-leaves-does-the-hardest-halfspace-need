@@ -1,0 +1,251 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "How many leaves does the hardest halfspace need?"
+  description: "Every halfspace on d uniform random bits can be approximated by a decision tree with at most a constant times as many leaves as the equal-weight vote needs at the same error. The constant depends neither on d nor on the error e in [0, 1/2). With t = cos^2(pi e), both the vote and the hardest halfspace need between a*2^(td)/sqrt(1+td) and A*2^(td)/sqrt(1+td) leaves, for absolute constants 0 < a <= A. In odd dimensions the ratio of the two sizes tends to 1 whenever the size grows without bound. The package also proves the exact maximum at error zero, an exact criterion for comparing error and node counts at every depth, additive comparisons with the vote, the leading factor for fixed errors, and the exact worst error at a given depth. This Lean 4 package proves all of this without extra hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/how-many-leaves-does-the-hardest-halfspace-need"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.CC", "math.CO", "math.PR", "cs.LG"]
+  msc2020: ["68Q17", "06E30", "05D05", "60G40", "68T05"]
+
+sources:
+  - title: "How many leaves does the hardest halfspace need?"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25867922"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25867922"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion page with the written statement and proof. The 27 compared theorems formalize the results stated in sources/target.md and four facts behind the definitions. Two further remarks of the written proof are proved in the library file Scope.lean and are not among the 27: the equality case of inequality (9), randSize_odd_eq_of_le, and the halfspace on four bits that costs more than both votes at certain prices for the depths, fourBits_dearer. The open questions are not claimed. The Lean proof takes another route in several steps, which sources/lean-proof.md lists. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/how-many-leaves-does-the-hardest-halfspace-need."
+  - title: "Uniqueness in Harper's vertex-isoperimetric theorem"
+    authors:
+      - "Eero Räty"
+    id: "https://arxiv.org/abs/1806.11061"
+    type: paper
+    location: "https://arxiv.org/pdf/1806.11061, Theorem 1"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem 1 states Harper's vertex-isoperimetric theorem for the cube: an initial segment of the simplicial order has the smallest neighborhood among all sets of its size. The written proof uses Theorem 1 and contains a proof by compression. The Lean theorem harper does not prove Theorem 1 in general. It proves only the case that is needed, the two restrictions of an ordered monotone target, by its own induction on the number of bits."
+  - title: "Optimal numberings and isoperimetric problems on graphs"
+    authors:
+      - "L. H. Harper"
+    id: "https://doi.org/10.1016/S0021-9800(66)80059-5"
+    type: paper
+    location: "Journal of Combinatorial Theory 1 (1966), 385–393"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The vertex-isoperimetric theorem for the cube, as quoted in Räty, Theorem 1. The original was not read. The written proof uses the theorem and contains a proof by compression. The Lean theorem harper proves only the case that is needed, the two restrictions of an ordered monotone target, by its own induction on the number of bits."
+  - title: "Pure noise decides when a monotone regression tree beats every free tree: the (pi/2) log2(leaves) law"
+    authors:
+      - "Tyler B. Hughes"
+    id: "mathdisc:monotone-leaf-cube-inflation-half-pi-log-law-disprove"
+    type: paper
+    location: "https://mathdiscoveries.org/results/how-many-leaves-does-the-hardest-halfspace-need"
+    relationship: adapts
+    author_endorsement: participated
+    note: "An earlier result of ours, about another problem. Its Lean package has two-sided estimates of the central binomial probabilities from Wallis' product and monotone sequences. The theorems centralProb_succ to centralProb_bounds in CentralBinomial.lean adapt these proofs. This result has no public address yet. The id names it, and the location is the page of the present result."
+  - title: "On the Decision Tree Complexity of Threshold Functions"
+    authors:
+      - "Anastasiya Chistopolskaya"
+      - "Vladimir V. Podolskii"
+    id: "https://doi.org/10.1007/s00224-022-10084-x"
+    type: paper
+    location: "Theory of Computing Systems 66 (2022), 1074–1098, abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Lower bounds for the depth of exact trees for the majority function when a question may be a function of two bits, an AND or OR of many bits, or a parity. It is about the depth in stronger models, and the present results are about the number of leaves with single bits and a given error. Only the abstract was read."
+  - title: "Randomized versus Deterministic Decision Tree Size"
+    authors:
+      - "Arkadev Chattopadhyay"
+      - "Yogesh Dahiya"
+      - "Nikhil S. Mande"
+      - "Jaikumar Radhakrishnan"
+      - "Swagato Sanyal"
+    id: "https://doi.org/10.1145/3564246.3585199"
+    type: paper
+    location: "STOC 2023, 867–880, abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "For every total Boolean function the logarithm of the deterministic size is at most the fourth power of the logarithm of the bounded-error randomized size, up to a polylogarithmic factor in the number of variables. The present results compare the two sizes for a uniform input at the same average error. Only the abstract was read."
+  - title: "Optimized Sequential Testing for Binary Ensemble Classifiers"
+    authors:
+      - "Joseph Kalman"
+      - "Amit Moscovich"
+    id: "https://arxiv.org/abs/2606.15237"
+    type: paper
+    location: "Abstract and Section 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Early stopping for a majority vote of base models that minimizes the number of evaluated models at a bounded rate of disagreement. The present results minimize the number of leaves, which is the mean of 2 to the power of the stopping time. The abstract and Section 2 were read."
+  - title: "On the Trade-off between the Number of Nodes and the Number of Trees in a Random Forest"
+    authors:
+      - "Tatsuya Akutsu"
+      - "Avraham A. Melkman"
+      - "Atsuhiro Takasu"
+    id: "https://arxiv.org/abs/2312.11540"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Represents the majority function of n variables by a bag of T < n decision trees of polynomial size when n and T are odd and n - T is constant. The present results are about a single tree. Only the abstract was read."
+  - title: "Noise sensitivity from fractional query algorithms and the axis-aligned Laplacian"
+    authors:
+      - "Renan Gross"
+    id: "https://arxiv.org/abs/2201.10350"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Generalizes decision trees in the average case to fractional query algorithms and derives a partial differential equation for their limiting run time. It does not treat the number of leaves. Only the abstract was read."
+  - title: "Top-down induction of decision trees: rigorous guarantees and inherent limitations"
+    authors:
+      - "Guy Blanc"
+      - "Jane Lange"
+      - "Li-Yang Tan"
+    id: "https://arxiv.org/abs/1911.07375"
+    type: paper
+    location: "Sections 1 and 3.2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Describes the result of Fiat and Pechyony at zero error: for linear threshold functions the heuristic that asks the most influential bit builds an exact tree of optimal size. Sections 1 and 3.2 were read."
+  - title: "Decision Trees: More Theoretical Justification for Practical Algorithms"
+    authors:
+      - "Amos Fiat"
+      - "Dmitry Pechyony"
+    id: "https://doi.org/10.1007/978-3-540-30215-5_13"
+    type: paper
+    location: "Lecture Notes in Computer Science (2004), 156–170"
+    relationship: background
+    author_endorsement: n/a
+    note: "Top-down trees for linear threshold functions and read-once DNF formulas at zero error, as described by Blanc, Lange, and Tan. The original was not read."
+  - title: "Optimal decision trees and one-time-only branching programs for symmetric Boolean functions"
+    authors:
+      - "Ingo Wegener"
+    id: "https://doi.org/10.1016/S0019-9958(84)80031-5"
+    type: paper
+    location: "Information and Control 62 (1984), 129–143"
+    relationship: background
+    author_endorsement: n/a
+    note: "Efficient constructions of optimal exact decision trees for symmetric functions, according to the zbMATH summary. The original was not read."
+  - title: "Approximation by DNF: Examples and Counterexamples"
+    authors:
+      - "Ryan O'Donnell"
+      - "Karl Wimmer"
+    id: "https://doi.org/10.1007/978-3-540-73420-8_19"
+    type: paper
+    location: "Lecture Notes in Computer Science (2007), 195–206, Theorem 1.6"
+    relationship: background
+    author_endorsement: n/a
+    note: "Theorem 1.6 approximates the majority function at a constant error by a DNF of size exp(O(√n)), which is best possible up to the constant in the exponent. The present results are about decision trees. Section 1 was read."
+  - title: "Analysis of Boolean Functions"
+    authors:
+      - "Ryan O'Donnell"
+    id: "https://arxiv.org/abs/2105.10386"
+    type: paper
+    location: "Book"
+    relationship: background
+    author_endorsement: n/a
+    note: "Standard notions for Boolean functions and decision trees, and Sheppard's formula, which explains the exponent. The proofs do not use it. The full text was read."
+
+related_formalizations:
+  - title: "Pure noise decides when a monotone regression tree beats every free tree: the (pi/2) log2(leaves) law"
+    id: "mathdisc:monotone-leaf-cube-inflation-half-pi-log-law-disprove"
+    relationship: adapts
+    note: "Lean 4 package by the same author, Apache 2.0. The estimates centralProb_succ to centralProb_bounds in CentralBinomial.lean adapt its file CentralMass.lean. Two web searches on December 31, 2026 found no other formalization of these results or of Harper's vertex-isoperimetric theorem. The queries were \"Lean 4 formalization decision tree size majority halfspace threshold function approximate leaves\" and \"formalization Harper vertex-isoperimetric theorem hypercube Lean OR Isabelle OR Coq\". Their results are not archived in this package, and the search table in sources/litsearch.md does not list them."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "UniformDecisionTreeSizeLawHardest"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "UniformDecisionTreeSizeLawHardest/Verify.lean"
+  sanity_file: "UniformDecisionTreeSizeLawHardest/Sanity.lean"
+
+status:
+  scope: "The library UniformDecisionTreeSizeLawHardest, which Solution.lean imports, proves the 27 theorems of comparator.json without external hypotheses. Challenge.lean states them, with 27 intentional sorry placeholders in place of the proofs. The entries sorry_count, sorry_in_definitions and axioms below describe the library and Solution.lean, not Challenge.lean. The finite checks of Section 14 of sources/proof.md are not formalized. The proof does not use them. The questions in the section Open questions of sources/target.md are not claimed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: "The compared theorems state the results of sources/target.md without a change of strength, and four facts behind the definitions. The library also proves two remarks of sources/proof.md that are not among them, randSize_odd_eq_of_le and fourBits_dearer. Notation of the alignment: T_ε is the least number of leaves of a deterministic tree with error at most ε, R_ε is the least expected number of leaves of a randomized tree with error at most ε, and M_ε(C) and W_ε(C) are their largest values over the class C, for ε ≥ 0. For ε < 0 no tree has such an error, and the Lean definitions of all four give 0. C is the class of all halfspaces or the larger class R_d. V_a is the vote of the first a bits, u_j is binom(2j, j) / 4^j, and C_m(i) is the sum of u_j u_(m-j) over j < i. The definitions in Challenge.lean explain the other symbols. Several steps are proved by another route than in the written proof, and sources/lean-proof.md lists them."
+
+alignment:
+  namespace: "VoteTrees"
+  theorems:
+    - name: "hardest_halfspace_size_law"
+      informal: "1. There is an absolute constant K such that for all d ≥ 1, 0 ≤ ε < 1/2 and every halfspace f on d bits, T_ε(f) ≤ K * T_ε(V_d), where V_d is the vote of all bits. 2. There are absolute constants 0 < a ≤ A such that for all d ≥ 1 and 0 ≤ ε < 1/2, with t = cos²(π ε), both T_ε(V_d) and the largest T_ε(f) of a halfspace f lie between a * 2^(t d) / √(1 + t d) and A * 2^(t d) / √(1 + t d). 3. Along every sequence of odd dimensions and errors in [0, 1/2) for which T_ε(V_d) tends to infinity, the ratio of the largest T_ε(f) of a halfspace to T_ε(V_d) tends to 1."
+    - name: "finite_size_bounds"
+      informal: "Let d ≥ 1, 0 ≤ ε < 1/2, and let C be the class of all halfspaces or the class R_d. Put m = ⌊d/2⌋, t = cos²(π ε), n = ⌊m t⌋ and c_j = binom(2j, j). Then C_m(m + 1) = 1, the least p with C_m(p) ≥ 1 - 2 ε exists and satisfies n + 1 ≤ p ≤ n + 2, and max(1, c_{n-1}/2) ≤ R_ε(V_d) ≤ T_ε(V_d) ≤ M_ε(C) ≤ c_p ≤ c_{n+2}. For n = 0 the left end is 1. There the Lean term n - 1 is 0, and max(1, c_0/2) = 1."
+    - name: "uniform_size_law"
+      informal: "There are absolute constants 0 < a ≤ A such that for all d ≥ 1, all 0 ≤ ε < 1/2 and both classes C, with t = cos²(π ε), a * 2^(t d) / √(1 + t d) ≤ R_ε(V_d) ≤ M_ε(C) ≤ A * 2^(t d) / √(1 + t d)."
+    - name: "log_size_law"
+      informal: "There is an absolute constant K such that for all d ≥ 1, all 0 ≤ ε < 1/2 and both classes C, with t = cos²(π ε), each of log₂ M_ε(C), log₂ T_ε(V_d) and log₂ R_ε(V_d) differs from t d - (1/2) log₂(1 + t d) by at most K."
+    - name: "uniform_exponent"
+      informal: "For every δ > 0 there is D such that for all d ≥ D with d ≥ 1, all 0 ≤ ε < 1/2 and both classes C, with t = cos²(π ε): |log₂ M_ε(C) / d - t| ≤ δ, and log₂ T_ε(f) ≤ t d + δ d for every f in C."
+    - name: "vote_size_fixed_error"
+      informal: "For every fixed 0 < ε < 1/2 there are constants 0 < a ≤ A, depending only on ε, such that a * 2^(t d) / √d ≤ T_ε(V_d) ≤ A * 2^(t d) / √d for all d ≥ 1, with t = cos²(π ε)."
+    - name: "vote_stopping_formula"
+      informal: "For d ≥ 1 and 0 ≤ ε < 1/2, the number T_ε(V_d) is the minimum of E 2^τ over the stopping rules τ with E min(q, 1 - q) ≤ ε, where q = P(V_d(X) = 1 | τ, S_τ) and S_j is the number of ones among the first j bits."
+    - name: "zero_error_bound"
+      informal: "Let d ≥ 1 and let f be nondecreasing in every bit. Then T_0(f) ≤ B(f), with equality exactly if f is the threshold x_1 + ... + x_d ≥ k for some 0 ≤ k ≤ d + 1. The two constants are among these."
+    - name: "zero_error_maximum"
+      informal: "Let d ≥ 1 and let C be one of the two classes. The largest T_0(f) over all functions f that are nondecreasing in every bit, and M_0(C), are both binom(d+1, ⌊(d+1)/2⌋). Among the nondecreasing functions the maximizers are precisely the central thresholds. In C the maximizers are exactly the functions that arise from a central threshold by complementing the input bits in some set, which may be empty."
+    - name: "profile_criterion"
+      informal: "Let d ≥ 1, let the order σ with the complemented bits c be admissible for f, and let h = H_{d,k} with 0 ≤ k ≤ d + 1. For every randomized tree G there is a randomized ordered tree F for the order σ with P_f(F) ≤ P_h(G) in every coordinate, if and only if |P(h(X) = 1) - 1/2| ≤ |P(f(X) = 1) - 1/2|."
+    - name: "odd_vote_transfer"
+      informal: "Let d be odd and let the order σ with the complemented bits c be admissible for f. Then for every randomized tree G there is a randomized ordered tree F for the order σ with P_f(F) ≤ P_{V_d}(G) in every coordinate."
+    - name: "exists_ordered_tree"
+      informal: "Let d ≥ 1 and let the order σ with the complemented bits c be admissible for f. Every tree that asks no bit twice on a path can be replaced by an ordered tree for the order σ with the same number of internal nodes at every depth and no larger error against f."
+    - name: "comparison_to_vote"
+      informal: "Let d ≥ 1, 0 ≤ ε < 1/2, let C be one of the two classes, and let j be the least integer with binom(2j, j) ≥ 2 B_*, where B_* = b_d R_ε(V_d), with b_d = 1 for odd d and b_d = 2 for even d. Then R_ε(V_d) ≤ W_ε(C) ≤ B_* and M_ε(C) ≤ ⌈B_*⌉ + min(d - 1, 2j + 6). If d is odd, then also 0 ≤ M_ε(C) - T_ε(V_d) ≤ min(d - 1, 2j + 6)."
+    - name: "additive_term_expansion"
+      informal: "There is an absolute constant K such that for all d ≥ 1 and 0 ≤ ε < 1/2, with B_* = b_d R_ε(V_d), where b_d is 1 for odd and 2 for even d, and the least j ≥ 0 with binom(2j, j) ≥ 2 B_*, the number 2j differs from log₂ B_* + (1/2) log₂(1 + log₂ B_*) by at most K."
+    - name: "odd_ratio_limit"
+      informal: "1. Take a sequence of odd dimensions d, errors in [0, 1/2) and one of the two classes at each step. Then T_ε(V_d) tends to infinity if and only if t d does, with t = cos²(π ε). In this case M_ε(C) / T_ε(V_d) tends to 1. 2. For every fixed 0 ≤ e < 1/2 the ratio converges to 1 uniformly for 0 ≤ ε ≤ e as the odd dimension grows."
+    - name: "odd_vote_depth"
+      informal: "Let d be odd, 0 ≤ ε < 1/2, and let i be the least integer with binom(2i, i) ≥ T_ε(V_d). Some tree with error at most ε against V_d and exactly T_ε(V_d) leaves has depth at most 4i + 2 ⌈log₂(2i + 1)⌉ + 2."
+    - name: "rounding_bound"
+      informal: "Let d ≥ 1, let f belong to R_d and let 0 ≤ ε < 1/2. Then T_ε(f) ≤ ⌈R_ε(f)⌉ + d - 1."
+    - name: "rounding_bound_sharp"
+      informal: "For every d ≥ 1 the function H_{d,d}, which is 1 only if all bits are 1, belongs to R_d and satisfies T_ε(f) = ⌈R_ε(f)⌉ + d - 1 at the error ε = 2^(-d) (1 - 1/d), which lies in [0, 1/2)."
+    - name: "even_factor_sharp"
+      informal: "Let d = 2m with m ≥ 1, and ε = (1 - u_m) / 2 with u_m = binom(2m, m) / 4^m, which lies in [0, 1/2). Then R_ε(V_d) = 1 and R_ε(V_{d-1}) = 2 - 1/d, where V_{d-1} is the vote of the first d - 1 of the d bits. So W_ε(C) ≥ (2 - 1/d) R_ε(V_d) for both classes C."
+    - name: "leading_factor"
+      informal: "There is a function F on the real line with the following properties. 1. F is continuous, convex and positive, and F(z + 1) = 4 F(z) for all real z. 2. On some interval of length 1/4 it is affine with slope 2. 3. The function 4^(-z) F(z) is not constant. By 1 it is continuous and has the period 1. 4. Let 0 < a ≤ b < 1/2. As d → ∞, uniformly for a ≤ ε ≤ b, the quotients of T_ε(V_d) and of R_ε(V_d) by binom(2n, n) / b_d differ from F({m t} + 1/4 + t/2) by o(1), where m = ⌊d/2⌋, t = cos²(π ε) and n = ⌊m t⌋, and b_d is 1 for odd and 2 for even d. For odd d the same holds for M_ε(C) and W_ε(C), for both classes C. 5. For every integer H ≥ 1 there is a constant A > 0 such that for all sufficiently large K and all real z with |z| ≤ H, the finite minimum Q_K(z) is not ∞ and |Q_K(z) - F(z)| ≤ A * 2^(-K)."
+    - name: "vote_pair_comparison"
+      informal: "Let 0 < ε < 1/2 be fixed and t = cos²(π ε). Let S d a be T_ε(V_a) for all d, a, or R_ε(V_a) for all d, a, on d bits. 1. The lower limit of S(V_{2m-1}) / S(V_{2m}) on 2m bits is at least 2 / (1 + 3t): every smaller number b is exceeded by the ratio for all large m. 2. The geometric mean of these ratios over m = 1, ..., h tends to 2^(1 - 2t). 3. If t < 1/3, the vote that ignores one bit is strictly harder for all sufficiently large m. 4. If ε > 1/4, it is strictly harder for infinitely many m."
+    - name: "depth_law"
+      informal: "Let d ≥ 1, let the order σ with the complemented bits c be admissible for f, and let 0 ≤ r ≤ d. The least error of a tree of depth at most r is the error of reading the first r bits in the order σ and returning the more likely value of f given these bits, with ties returned as 1."
+    - name: "worst_depth_error"
+      informal: "Let d ≥ 1 and let C be one of the two classes. For the depth d the worst error is zero. For 0 ≤ r < d let s be the largest odd integer at most d - r, which means that s is odd and r + s ≤ d ≤ r + s + 1, and put a = r + s. Then the largest D_r(f) for f in C is D_r(V_a), and it equals 2^(-r) * ∑_{j=0}^r binom(r, j) * min(p_j, 1 - p_j) with p_j = P(Z ≥ ⌈a/2⌉ - j) for a binomial Z with s trials of success probability 1/2."
+    - name: "optima_attained"
+      informal: "Let d ≥ 1. 1. For ε ≥ 0 and every target f the numbers T_ε(f) and R_ε(f) are minima, and so is D_r(f) for every r. 2. For ε ≥ 0 and both classes C the numbers M_ε(C) and W_ε(C) are maxima, and so is the worst error at each depth. 3. If Q_K(z) is finite, it is the cost of some choice of distributions with a reward of at least K + z."
+    - name: "node_counts"
+      informal: "Let g be a tree that asks no bit twice on a path, on d bits. Its number of leaves is 1 + ∑_{j<d} a_j(g). For a uniform input X and every j the probability that g asks more than j questions on X is 2^(-j) a_j(g). For a randomized tree G the same two identities hold for the means."
+    - name: "treeSize_eq_unrestricted"
+      informal: "For every ε ≥ 0 and every target f, the least number of leaves T_ε(f) does not change if the trees may ask a bit again on a path. The Lean equality is stated for every real ε. For ε < 0 no tree has error at most ε, so both sets are empty and both sides are 0, the value of sInf on the empty set."
+    - name: "halfspace_admissible"
+      informal: "Let f(x) = 1 exactly if ∑ i, w i * x i ≥ θ. Complement the bits with negative weight and take any order σ in which the absolute weights do not increase, with ties broken arbitrarily. This order is admissible for f. So every halfspace belongs to R_d."
+
+review:
+  status: unchecked
+  reviewers: []
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "The Lean 4 kernel checks the proofs, and Verify.lean reports the axioms of the proved statements."
+      prompting_notes: "The model used for the formalization wrote the Lean statements and proofs and prepared this package from the written statement and proof in sources/target.md and sources/proof.md."
+  notes: "AI systems handled the mathematical discovery, the written proof and the Lean 4 formalization. The models that found the result and wrote the written proof are not recorded in this package. The mechanical checking is done by the Lean 4 kernel through lake build, and Verify.lean reports the axioms of the proved theorems. The human author built and operated the workflow and oversees release decisions."

@@ -1,0 +1,1298 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "b",
+              "type": "Bool"
+            }
+          ],
+          "name": "VoteTrees.DTree.leaf",
+          "type": "{d : ℕ} → Bool → VoteTrees.DTree d"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "i",
+              "type": "Fin d"
+            },
+            {
+              "binder": "explicit",
+              "name": "zero",
+              "type": "VoteTrees.DTree d"
+            },
+            {
+              "binder": "explicit",
+              "name": "one",
+              "type": "VoteTrees.DTree d"
+            }
+          ],
+          "name": "VoteTrees.DTree.node",
+          "type": "{d : ℕ} → Fin d → VoteTrees.DTree d → VoteTrees.DTree d → VoteTrees.DTree d"
+        }
+      ],
+      "kind": "inductive",
+      "name": "VoteTrees.DTree",
+      "type": "ℕ → Type"
+    },
+    {
+      "equations": [
+        {
+          "name": "VoteTrees.DTree.OrderedFrom.eq_1",
+          "statement": "∀ {d : ℕ} (σ : Equiv.Perm (Fin d)) (x : ℕ) (b : Bool), VoteTrees.DTree.OrderedFrom σ (VoteTrees.DTree.leaf b) x = True"
+        },
+        {
+          "name": "VoteTrees.DTree.OrderedFrom.eq_2",
+          "statement": "∀ {d : ℕ} (σ : Equiv.Perm (Fin d)) (x : ℕ) (i : Fin d) (zero one : VoteTrees.DTree d), VoteTrees.DTree.OrderedFrom σ (VoteTrees.DTree.node i zero one) x = ((↑((Equiv.symm σ : Fin d → Fin d) i) : ℕ) = x ∧ VoteTrees.DTree.OrderedFrom σ zero (x + 1) ∧ VoteTrees.DTree.OrderedFrom σ one (x + 1))"
+        }
+      ],
+      "kind": "def",
+      "name": "VoteTrees.DTree.OrderedFrom",
+      "type": "{d : ℕ} → Equiv.Perm (Fin d) → VoteTrees.DTree d → ℕ → Prop",
+      "value": "fun {d : ℕ} (σ : Equiv.Perm (Fin d)) (x : VoteTrees.DTree d) (x_1 : ℕ) =>\n  VoteTrees.DTree.brecOn (motive := fun (x : VoteTrees.DTree d) => ℕ → Prop) x (VoteTrees.DTree.OrderedFrom._f σ) x_1"
+    },
+    {
+      "equations": [
+        {
+          "name": "VoteTrees.DTree.ReadOnce.eq_1",
+          "statement": "∀ {d : ℕ} (b : Bool), (VoteTrees.DTree.leaf b).ReadOnce = True"
+        },
+        {
+          "name": "VoteTrees.DTree.ReadOnce.eq_2",
+          "statement": "∀ {d : ℕ} (i : Fin d) (zero one : VoteTrees.DTree d), (VoteTrees.DTree.node i zero one).ReadOnce = (i ∉ zero.queries ∧ i ∉ one.queries ∧ zero.ReadOnce ∧ one.ReadOnce)"
+        }
+      ],
+      "kind": "def",
+      "name": "VoteTrees.DTree.ReadOnce",
+      "type": "{d : ℕ} → VoteTrees.DTree d → Prop",
+      "value": "fun {d : ℕ} (x : VoteTrees.DTree d) => VoteTrees.DTree.brecOn x VoteTrees.DTree.ReadOnce._f"
+    },
+    {
+      "equations": [
+        {
+          "name": "VoteTrees.DTree.asked.eq_1",
+          "statement": "∀ {d : ℕ} (x : Fin d → Bool) (b : Bool), (VoteTrees.DTree.leaf b).asked x = 0"
+        },
+        {
+          "name": "VoteTrees.DTree.asked.eq_2",
+          "statement": "∀ {d : ℕ} (x : Fin d → Bool) (i : Fin d) (zero one : VoteTrees.DTree d), (VoteTrees.DTree.node i zero one).asked x = (if x i = true then one.asked x else zero.asked x) + 1"
+        }
+      ],
+      "kind": "def",
+      "name": "VoteTrees.DTree.asked",
+      "type": "{d : ℕ} → VoteTrees.DTree d → (Fin d → Bool) → ℕ",
+      "value": "fun {d : ℕ} (x : VoteTrees.DTree d) (x_1 : Fin d → Bool) =>\n  VoteTrees.DTree.brecOn (motive := fun (x : VoteTrees.DTree d) => (Fin d → Bool) → ℕ) x VoteTrees.DTree.asked._f x_1"
+    },
+    {
+      "equations": [
+        {
+          "name": "VoteTrees.DTree.depth.eq_1",
+          "statement": "∀ {d : ℕ} (b : Bool), (VoteTrees.DTree.leaf b).depth = 0"
+        },
+        {
+          "name": "VoteTrees.DTree.depth.eq_2",
+          "statement": "∀ {d : ℕ} (i : Fin d) (zero one : VoteTrees.DTree d), (VoteTrees.DTree.node i zero one).depth = max zero.depth one.depth + 1"
+        }
+      ],
+      "kind": "def",
+      "name": "VoteTrees.DTree.depth",
+      "type": "{d : ℕ} → VoteTrees.DTree d → ℕ",
+      "value": "fun {d : ℕ} (x : VoteTrees.DTree d) => VoteTrees.DTree.brecOn x VoteTrees.DTree.depth._f"
+    },
+    {
+      "equations": [
+        {
+          "name": "VoteTrees.DTree.eval.eq_1",
+          "statement": "∀ {d : ℕ} (x : Fin d → Bool) (b : Bool), (VoteTrees.DTree.leaf b).eval x = b"
+        },
+        {
+          "name": "VoteTrees.DTree.eval.eq_2",
+          "statement": "∀ {d : ℕ} (x : Fin d → Bool) (i : Fin d) (zero one : VoteTrees.DTree d), (VoteTrees.DTree.node i zero one).eval x = if x i = true then one.eval x else zero.eval x"
+        }
+      ],
+      "kind": "def",
+      "name": "VoteTrees.DTree.eval",
+      "type": "{d : ℕ} → VoteTrees.DTree d → (Fin d → Bool) → Bool",
+      "value": "fun {d : ℕ} (x : VoteTrees.DTree d) (x_1 : Fin d → Bool) =>\n  VoteTrees.DTree.brecOn (motive := fun (x : VoteTrees.DTree d) => (Fin d → Bool) → Bool) x VoteTrees.DTree.eval._f x_1"
+    },
+    {
+      "equations": [
+        {
+          "name": "VoteTrees.DTree.leaves.eq_1",
+          "statement": "∀ {d : ℕ} (b : Bool), (VoteTrees.DTree.leaf b).leaves = 1"
+        },
+        {
+          "name": "VoteTrees.DTree.leaves.eq_2",
+          "statement": "∀ {d : ℕ} (i : Fin d) (zero one : VoteTrees.DTree d), (VoteTrees.DTree.node i zero one).leaves = zero.leaves + one.leaves"
+        }
+      ],
+      "kind": "def",
+      "name": "VoteTrees.DTree.leaves",
+      "type": "{d : ℕ} → VoteTrees.DTree d → ℕ",
+      "value": "fun {d : ℕ} (x : VoteTrees.DTree d) => VoteTrees.DTree.brecOn x VoteTrees.DTree.leaves._f"
+    },
+    {
+      "equations": [
+        {
+          "name": "VoteTrees.DTree.queries.eq_1",
+          "statement": "∀ {d : ℕ} (b : Bool), (VoteTrees.DTree.leaf b).queries = ∅"
+        },
+        {
+          "name": "VoteTrees.DTree.queries.eq_2",
+          "statement": "∀ {d : ℕ} (i : Fin d) (zero one : VoteTrees.DTree d), (VoteTrees.DTree.node i zero one).queries = insert i (zero.queries ∪ one.queries)"
+        }
+      ],
+      "kind": "def",
+      "name": "VoteTrees.DTree.queries",
+      "type": "{d : ℕ} → VoteTrees.DTree d → Finset (Fin d)",
+      "value": "fun {d : ℕ} (x : VoteTrees.DTree d) => VoteTrees.DTree.brecOn x VoteTrees.DTree.queries._f"
+    },
+    {
+      "equations": [
+        {
+          "name": "VoteTrees.DTree.splitsAt.eq_1",
+          "statement": "∀ {d : ℕ} (x : ℕ) (b : Bool), (VoteTrees.DTree.leaf b).splitsAt x = 0"
+        },
+        {
+          "name": "VoteTrees.DTree.splitsAt.eq_2",
+          "statement": "∀ {d : ℕ} (i : Fin d) (zero one : VoteTrees.DTree d), (VoteTrees.DTree.node i zero one).splitsAt 0 = 1"
+        },
+        {
+          "name": "VoteTrees.DTree.splitsAt.eq_3",
+          "statement": "∀ {d : ℕ} (i : Fin d) (zero one : VoteTrees.DTree d) (j : ℕ), (VoteTrees.DTree.node i zero one).splitsAt j.succ = zero.splitsAt j + one.splitsAt j"
+        }
+      ],
+      "kind": "def",
+      "name": "VoteTrees.DTree.splitsAt",
+      "type": "{d : ℕ} → VoteTrees.DTree d → ℕ → ℕ",
+      "value": "fun {d : ℕ} (x : VoteTrees.DTree d) (x_1 : ℕ) =>\n  VoteTrees.DTree.brecOn (motive := fun (x : VoteTrees.DTree d) => ℕ → ℕ) x VoteTrees.DTree.splitsAt._f x_1"
+    },
+    {
+      "equations": [
+        {
+          "name": "VoteTrees.DTree.zeroReward.eq_1",
+          "statement": "∀ {d : ℕ} (K x : ℕ) (x_1 : ℤ) (b : Bool), VoteTrees.DTree.zeroReward K (VoteTrees.DTree.leaf b) x x_1 = 0"
+        },
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℤ"
+          ],
+          "name": "VoteTrees.DTree.zeroReward.eq_2",
+          "statement": "∀ {d : ℕ} (K x : ℕ) (x_1 : ℤ) (i : Fin d) (zero one : VoteTrees.DTree d), VoteTrees.DTree.zeroReward K (VoteTrees.DTree.node i zero one) x x_1 = (if x_1 = 0 ∧ Even x then 4 ^ ((↑K : ℤ) - (↑(x / 2) : ℤ)) else 0) + VoteTrees.DTree.zeroReward K zero (x + 1) (x_1 - 1) + VoteTrees.DTree.zeroReward K one (x + 1) (x_1 + 1)"
+        }
+      ],
+      "kind": "def",
+      "name": "VoteTrees.DTree.zeroReward",
+      "type": "{d : ℕ} → ℕ → VoteTrees.DTree d → ℕ → ℤ → ℝ",
+      "value": "fun {d : ℕ} (K : ℕ) (x : VoteTrees.DTree d) (x_1 : ℕ) (x_2 : ℤ) =>\n  VoteTrees.DTree.brecOn (motive := fun (x : VoteTrees.DTree d) => ℕ → ℤ → ℝ) x (VoteTrees.DTree.zeroReward._f K) x_1\n    x_2"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.HasAdmissibleOrder",
+      "type": "{d : ℕ} → ((Fin d → Bool) → Bool) → Prop",
+      "value": "fun {d : ℕ} (f : (Fin d → Bool) → Bool) => ∃ (σ : Equiv.Perm (Fin d)) (c : Fin d → Bool), VoteTrees.IsAdmissible f σ c"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.IsAdmissible",
+      "type": "{d : ℕ} → ((Fin d → Bool) → Bool) → Equiv.Perm (Fin d) → (Fin d → Bool) → Prop",
+      "value": "fun {d : ℕ} (f : (Fin d → Bool) → Bool) (σ : Equiv.Perm (Fin d)) (c : Fin d → Bool) =>\n  VoteTrees.IsOrderedMonotone fun (y : Fin d → Bool) => f (VoteTrees.recode σ c y)"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.IsCentral",
+      "type": "{d : ℕ} → ((Fin d → Bool) → Bool) → Prop",
+      "value": "fun {d : ℕ} (f : (Fin d → Bool) → Bool) =>\n  f = VoteTrees.threshold d d ((d + 1) / 2) ∨ f = VoteTrees.threshold d d (d / 2 + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.IsHalfspace",
+      "type": "{d : ℕ} → ((Fin d → Bool) → Bool) → Prop",
+      "value": "fun {d : ℕ} (f : (Fin d → Bool) → Bool) =>\n  ∃ (w : Fin d → ℝ) (θ : ℝ), ∀ (x : Fin d → Bool), f x = true ↔ θ ≤ ∑ i : Fin d, if x i = true then w i else 0"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.IsOrderedMonotone",
+      "type": "{d : ℕ} → ((Fin d → Bool) → Bool) → Prop",
+      "value": "fun {d : ℕ} (f : (Fin d → Bool) → Bool) =>\n  Monotone f ∧\n    ∀ (i j : Fin d),\n      i < j →\n        ∀ (x : Fin d → Bool),\n          f (Function.update (Function.update x i false) j true) ≤\n            f (Function.update (Function.update x i true) j false)"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.IsRandomOrderedTree",
+      "type": "{d : ℕ} → Equiv.Perm (Fin d) → PMF (VoteTrees.DTree d) → Prop",
+      "value": "fun {d : ℕ} (σ : Equiv.Perm (Fin d)) (G : PMF (VoteTrees.DTree d)) => ∀ g ∈ G.support, VoteTrees.DTree.OrderedFrom σ g 0"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.IsRandomTree",
+      "type": "{d : ℕ} → PMF (VoteTrees.DTree d) → Prop",
+      "value": "fun {d : ℕ} (G : PMF (VoteTrees.DTree d)) => ∀ g ∈ G.support, g.ReadOnce"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.IsStoppingRule",
+      "type": "{d : ℕ} → ((Fin d → Bool) → ℕ) → Prop",
+      "value": "fun {d : ℕ} (τ : (Fin d → Bool) → ℕ) =>\n  (∀ (x : Fin d → Bool), τ x ≤ d) ∧ ∀ (x y : Fin d → Bool), (∀ (i : Fin d), ↑i < τ x → y i = x i) → τ y = τ x",
+      "value_typed": "fun {d : ℕ} (τ : (Fin d → Bool) → ℕ) =>\n  (∀ (x : Fin d → Bool), τ x ≤ d) ∧ ∀ (x y : Fin d → Bool), (∀ (i : Fin d), (↑i : ℕ) < τ x → y i = x i) → τ y = τ x"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.IsTargetClass",
+      "type": "{d : ℕ} → Set ((Fin d → Bool) → Bool) → Prop",
+      "value": "fun {d : ℕ} (C : Set ((Fin d → Bool) → Bool)) =>\n  C = {f : (Fin d → Bool) → Bool | VoteTrees.IsHalfspace f} ∨\n    C = {f : (Fin d → Bool) → Bool | VoteTrees.HasAdmissibleOrder f}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.IsVoteSize",
+      "type": "ℝ → (ℕ → ℕ → ℝ) → Prop",
+      "value": "fun (ε : ℝ) (S : ℕ → ℕ → ℝ) =>\n  (S = fun (d a : ℕ) => ↑(VoteTrees.treeSize ε (VoteTrees.vote d a))) ∨\n    S = fun (d a : ℕ) => VoteTrees.randSize ε (VoteTrees.vote d a)",
+      "value_typed": "fun (ε : ℝ) (S : ℕ → ℕ → ℝ) =>\n  (S = fun (d a : ℕ) => (↑(VoteTrees.treeSize ε (VoteTrees.vote d a)) : ℝ)) ∨\n    S = fun (d a : ℕ) => VoteTrees.randSize ε (VoteTrees.vote d a)"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.IsWindowForest",
+      "type": "(K : ℕ) → (Fin (4 * K + 1) → PMF (VoteTrees.DTree (4 * K + 1))) → Prop",
+      "value": "fun (K : ℕ) (μ : Fin (4 * K + 1) → PMF (VoteTrees.DTree (4 * K + 1))) =>\n  ∀ (k : Fin (4 * K + 1)), VoteTrees.IsRandomOrderedTree 1 (μ k)"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.ProfileLE",
+      "type": "{d : ℕ} → PMF (VoteTrees.DTree d) → ((Fin d → Bool) → Bool) → PMF (VoteTrees.DTree d) → ((Fin d → Bool) → Bool) → Prop",
+      "value": "fun {d : ℕ} (F : PMF (VoteTrees.DTree d)) (f : (Fin d → Bool) → Bool) (G : PMF (VoteTrees.DTree d))\n    (h : (Fin d → Bool) → Bool) =>\n  VoteTrees.meanErr F f ≤ VoteTrees.meanErr G h ∧ ∀ j < d, VoteTrees.meanSplits F j ≤ VoteTrees.meanSplits G j"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.arcLevel",
+      "type": "ℕ → ℝ → ℕ",
+      "value": "fun (d : ℕ) (ε : ℝ) => sInf {i : ℕ | 1 - 2 * ε ≤ VoteTrees.arcMass (d / 2) i}"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.arcMass",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (m i : ℕ) => ∑ j ∈ Finset.range i, VoteTrees.centralProb j * VoteTrees.centralProb (m - j)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.baseLevel",
+      "type": "ℕ → ℝ → ℕ",
+      "value": "fun (d : ℕ) (ε : ℝ) => ⌊↑(d / 2) * VoteTrees.cosSq ε⌋₊",
+      "value_typed": "fun (d : ℕ) (ε : ℝ) => ⌊(↑(d / 2) : ℝ) * VoteTrees.cosSq ε⌋₊"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.centralIndex",
+      "type": "ℝ → ℕ",
+      "value": "fun (x : ℝ) => sInf {j : ℕ | x ≤ ↑j.centralBinom}",
+      "value_typed": "fun (x : ℝ) => sInf {j : ℕ | x ≤ (↑j.centralBinom : ℝ)}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "VoteTrees.centralProb.eq_1",
+          "statement": "∀ (j : ℕ), VoteTrees.centralProb j = (↑j.centralBinom : ℝ) / 4 ^ j"
+        }
+      ],
+      "kind": "def",
+      "name": "VoteTrees.centralProb",
+      "type": "ℕ → ℝ",
+      "value": "fun (j : ℕ) => ↑j.centralBinom / 4 ^ j",
+      "value_typed": "fun (j : ℕ) => (↑j.centralBinom : ℝ) / 4 ^ j"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.cosSq",
+      "type": "ℝ → ℝ",
+      "value": "fun (ε : ℝ) => Real.cos (Real.pi * ε) ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.depthErr",
+      "type": "{d : ℕ} → ℕ → ((Fin d → Bool) → Bool) → ℝ",
+      "value": "fun {d : ℕ} (r : ℕ) (f : (Fin d → Bool) → Bool) =>\n  sInf {e : ℝ | ∃ (g : VoteTrees.DTree d), g.ReadOnce ∧ g.depth ≤ r ∧ VoteTrees.err g f = e}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "VoteTrees.err.eq_1",
+          "statement": "∀ {d : ℕ} (g : VoteTrees.DTree d) (f : (Fin d → Bool) → Bool), VoteTrees.err g f = (↑{x : Fin d → Bool | g.eval x ≠ f x}.card : ℝ) / 2 ^ d"
+        }
+      ],
+      "kind": "def",
+      "name": "VoteTrees.err",
+      "type": "{d : ℕ} → VoteTrees.DTree d → ((Fin d → Bool) → Bool) → ℝ",
+      "value": "fun {d : ℕ} (g : VoteTrees.DTree d) (f : (Fin d → Bool) → Bool) => ↑{x : Fin d → Bool | g.eval x ≠ f x}.card / 2 ^ d",
+      "value_typed": "fun {d : ℕ} (g : VoteTrees.DTree d) (f : (Fin d → Bool) → Bool) =>\n  (↑{x : Fin d → Bool | g.eval x ≠ f x}.card : ℝ) / 2 ^ d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.forestCost",
+      "type": "(K : ℕ) → (Fin (4 * K + 1) → PMF (VoteTrees.DTree (4 * K + 1))) → ℝ",
+      "value": "fun (K : ℕ) (μ : Fin (4 * K + 1) → PMF (VoteTrees.DTree (4 * K + 1))) =>\n  (∑ k : Fin (4 * K + 1),\n      VoteTrees.mean (μ k) fun (g : VoteTrees.DTree (4 * K + 1)) => ∑ j ∈ Finset.range (4 * K + 1), ↑(g.splitsAt j)) /\n    4 ^ K",
+      "value_typed": "fun (K : ℕ) (μ : Fin (4 * K + 1) → PMF (VoteTrees.DTree (4 * K + 1))) =>\n  (∑ k : Fin (4 * K + 1),\n      VoteTrees.mean (μ k) fun (g : VoteTrees.DTree (4 * K + 1)) =>\n        ∑ j ∈ Finset.range (4 * K + 1), (↑(g.splitsAt j) : ℝ)) /\n    4 ^ K"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.forestReward",
+      "type": "(K : ℕ) → (Fin (4 * K + 1) → PMF (VoteTrees.DTree (4 * K + 1))) → ℝ",
+      "value": "fun (K : ℕ) (μ : Fin (4 * K + 1) → PMF (VoteTrees.DTree (4 * K + 1))) =>\n  (∑ k : Fin (4 * K + 1),\n      VoteTrees.mean (μ k) fun (g : VoteTrees.DTree (4 * K + 1)) =>\n        VoteTrees.DTree.zeroReward K g 0 (2 * (↑↑k - 2 * ↑K))) /\n    4 ^ K",
+      "value_typed": "fun (K : ℕ) (μ : Fin (4 * K + 1) → PMF (VoteTrees.DTree (4 * K + 1))) =>\n  (∑ k : Fin (4 * K + 1),\n      VoteTrees.mean (μ k) fun (g : VoteTrees.DTree (4 * K + 1)) =>\n        VoteTrees.DTree.zeroReward K g 0 (2 * ((↑(↑k : ℕ) : ℤ) - 2 * (↑K : ℤ)))) /\n    4 ^ K"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.layerMean",
+      "type": "{d : ℕ} → ((Fin d → Bool) → Bool) → ℕ → ℝ",
+      "value": "fun {d : ℕ} (f : (Fin d → Bool) → Bool) (j : ℕ) =>\n  if j ≤ d then ↑{x : Fin d → Bool | VoteTrees.ones x d = j ∧ f x = true}.card / ↑(d.choose j) else 1",
+      "value_typed": "fun {d : ℕ} (f : (Fin d → Bool) → Bool) (j : ℕ) =>\n  if j ≤ d then (↑{x : Fin d → Bool | VoteTrees.ones x d = j ∧ f x = true}.card : ℝ) / (↑(d.choose j) : ℝ) else 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.leadUnit",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (ε : ℝ) => ↑(VoteTrees.baseLevel d ε).centralBinom / VoteTrees.parityFactor d",
+      "value_typed": "fun (d : ℕ) (ε : ℝ) => (↑(VoteTrees.baseLevel d ε).centralBinom : ℝ) / VoteTrees.parityFactor d"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.mean",
+      "type": "{d : ℕ} → PMF (VoteTrees.DTree d) → (VoteTrees.DTree d → ℝ) → ℝ",
+      "value": "fun {d : ℕ} (G : PMF (VoteTrees.DTree d)) (F : VoteTrees.DTree d → ℝ) => ∑' (g : VoteTrees.DTree d), (G g).toReal * F g",
+      "value_typed": "fun {d : ℕ} (G : PMF (VoteTrees.DTree d)) (F : VoteTrees.DTree d → ℝ) =>\n  ∑' (g : VoteTrees.DTree d), ((G : VoteTrees.DTree d → ENNReal) g).toReal * F g"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.meanErr",
+      "type": "{d : ℕ} → PMF (VoteTrees.DTree d) → ((Fin d → Bool) → Bool) → ℝ",
+      "value": "fun {d : ℕ} (G : PMF (VoteTrees.DTree d)) (f : (Fin d → Bool) → Bool) =>\n  VoteTrees.mean G fun (g : VoteTrees.DTree d) => VoteTrees.err g f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.meanLeaves",
+      "type": "{d : ℕ} → PMF (VoteTrees.DTree d) → ℝ",
+      "value": "fun {d : ℕ} (G : PMF (VoteTrees.DTree d)) => VoteTrees.mean G fun (g : VoteTrees.DTree d) => ↑g.leaves",
+      "value_typed": "fun {d : ℕ} (G : PMF (VoteTrees.DTree d)) => VoteTrees.mean G fun (g : VoteTrees.DTree d) => (↑g.leaves : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.meanSplits",
+      "type": "{d : ℕ} → PMF (VoteTrees.DTree d) → ℕ → ℝ",
+      "value": "fun {d : ℕ} (G : PMF (VoteTrees.DTree d)) (j : ℕ) => VoteTrees.mean G fun (g : VoteTrees.DTree d) => ↑(g.splitsAt j)",
+      "value_typed": "fun {d : ℕ} (G : PMF (VoteTrees.DTree d)) (j : ℕ) =>\n  VoteTrees.mean G fun (g : VoteTrees.DTree d) => (↑(g.splitsAt j) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.ones",
+      "type": "{d : ℕ} → (Fin d → Bool) → ℕ → ℕ",
+      "value": "fun {d : ℕ} (x : Fin d → Bool) (m : ℕ) => {i : Fin d | ↑i < m ∧ x i = true}.card",
+      "value_typed": "fun {d : ℕ} (x : Fin d → Bool) (m : ℕ) => {i : Fin d | (↑i : ℕ) < m ∧ x i = true}.card"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.parityFactor",
+      "type": "ℕ → ℝ",
+      "value": "fun (d : ℕ) => if Odd d then 1 else 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.phase",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (ε : ℝ) => Int.fract (↑(d / 2) * VoteTrees.cosSq ε) + 1 / 4 + VoteTrees.cosSq ε / 2",
+      "value_typed": "fun (d : ℕ) (ε : ℝ) => Int.fract ((↑(d / 2) : ℝ) * VoteTrees.cosSq ε) + 1 / 4 + VoteTrees.cosSq ε / 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.posFrac",
+      "type": "{d : ℕ} → ((Fin d → Bool) → Bool) → ℝ",
+      "value": "fun {d : ℕ} (f : (Fin d → Bool) → Bool) => ↑{x : Fin d → Bool | f x = true}.card / 2 ^ d",
+      "value_typed": "fun {d : ℕ} (f : (Fin d → Bool) → Bool) => (↑{x : Fin d → Bool | f x = true}.card : ℝ) / 2 ^ d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.prefixErr",
+      "type": "{d : ℕ} → Equiv.Perm (Fin d) → ℕ → ((Fin d → Bool) → Bool) → ℝ",
+      "value": "fun {d : ℕ} (σ : Equiv.Perm (Fin d)) (r : ℕ) (f : (Fin d → Bool) → Bool) =>\n  ↑{x : Fin d → Bool | VoteTrees.prefixRule σ r f x ≠ f x}.card / 2 ^ d",
+      "value_typed": "fun {d : ℕ} (σ : Equiv.Perm (Fin d)) (r : ℕ) (f : (Fin d → Bool) → Bool) =>\n  (↑{x : Fin d → Bool | VoteTrees.prefixRule σ r f x ≠ f x}.card : ℝ) / 2 ^ d"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.prefixRule",
+      "type": "{d : ℕ} → Equiv.Perm (Fin d) → ℕ → ((Fin d → Bool) → Bool) → (Fin d → Bool) → Bool",
+      "value": "fun {d : ℕ} (σ : Equiv.Perm (Fin d)) (r : ℕ) (f : (Fin d → Bool) → Bool) (x : Fin d → Bool) =>\n  decide\n    ({y : Fin d → Bool | ∀ (k : Fin d), ↑k < r → y (σ k) = x (σ k)}.card ≤\n      2 * {y : Fin d → Bool | (∀ (k : Fin d), ↑k < r → y (σ k) = x (σ k)) ∧ f y = true}.card)",
+      "value_typed": "fun {d : ℕ} (σ : Equiv.Perm (Fin d)) (r : ℕ) (f : (Fin d → Bool) → Bool) (x : Fin d → Bool) =>\n  decide\n    ({y : Fin d → Bool | ∀ (k : Fin d), (↑k : ℕ) < r → y ((σ : Fin d → Fin d) k) = x ((σ : Fin d → Fin d) k)}.card ≤\n      2 *\n        {y : Fin d → Bool |\n            (∀ (k : Fin d), (↑k : ℕ) < r → y ((σ : Fin d → Fin d) k) = x ((σ : Fin d → Fin d) k)) ∧ f y = true}.card)"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.randSize",
+      "type": "{d : ℕ} → ℝ → ((Fin d → Bool) → Bool) → ℝ",
+      "value": "fun {d : ℕ} (ε : ℝ) (f : (Fin d → Bool) → Bool) =>\n  sInf\n    {L : ℝ |\n      ∃ (G : PMF (VoteTrees.DTree d)),\n        VoteTrees.IsRandomTree G ∧ VoteTrees.meanErr G f ≤ ε ∧ VoteTrees.meanLeaves G = L}"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.recode",
+      "type": "{d : ℕ} → Equiv.Perm (Fin d) → (Fin d → Bool) → (Fin d → Bool) → Fin d → Bool",
+      "value": "fun {d : ℕ} (σ : Equiv.Perm (Fin d)) (c y : Fin d → Bool) (i : Fin d) => y ((Equiv.symm σ) i) ^^ c i",
+      "value_typed": "fun {d : ℕ} (σ : Equiv.Perm (Fin d)) (c y : Fin d → Bool) (i : Fin d) => y ((Equiv.symm σ : Fin d → Fin d) i) ^^ c i"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.restProb",
+      "type": "ℕ → ℕ → ℕ → ℝ",
+      "value": "fun (s a j : ℕ) => (∑ i ∈ Finset.range (s + 1) with (a + 1) / 2 ≤ i + j, ↑(s.choose i)) / 2 ^ s",
+      "value_typed": "fun (s a j : ℕ) => (∑ i ∈ Finset.range (s + 1) with (a + 1) / 2 ≤ i + j, (↑(s.choose i) : ℝ)) / 2 ^ s"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.sizeBound",
+      "type": "{d : ℕ} → ((Fin d → Bool) → Bool) → ℝ",
+      "value": "fun {d : ℕ} (f : (Fin d → Bool) → Bool) =>\n  ∑ j ∈ Finset.range (d + 2),\n    (VoteTrees.layerMean f j - if j = 0 then 0 else VoteTrees.layerMean f (j - 1)) * ↑((d + 1).choose j)",
+      "value_typed": "fun {d : ℕ} (f : (Fin d → Bool) → Bool) =>\n  ∑ j ∈ Finset.range (d + 2),\n    (VoteTrees.layerMean f j - if j = 0 then 0 else VoteTrees.layerMean f (j - 1)) * (↑((d + 1).choose j) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.sizeScale",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (ε : ℝ) => 2 ^ (VoteTrees.cosSq ε * ↑d) / √(1 + VoteTrees.cosSq ε * ↑d)",
+      "value_typed": "fun (d : ℕ) (ε : ℝ) => 2 ^ (VoteTrees.cosSq ε * (↑d : ℝ)) / √(1 + VoteTrees.cosSq ε * (↑d : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.stopCost",
+      "type": "{d : ℕ} → ((Fin d → Bool) → ℕ) → ℝ",
+      "value": "fun {d : ℕ} (τ : (Fin d → Bool) → ℕ) => (∑ x : Fin d → Bool, 2 ^ τ x) / 2 ^ d"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.stopErr",
+      "type": "{d : ℕ} → ((Fin d → Bool) → Bool) → ((Fin d → Bool) → ℕ) → ℝ",
+      "value": "fun {d : ℕ} (f : (Fin d → Bool) → Bool) (τ : (Fin d → Bool) → ℕ) =>\n  (∑ x : Fin d → Bool, min (VoteTrees.stopPosterior f τ x) (1 - VoteTrees.stopPosterior f τ x)) / 2 ^ d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.stopPosterior",
+      "type": "{d : ℕ} → ((Fin d → Bool) → Bool) → ((Fin d → Bool) → ℕ) → (Fin d → Bool) → ℝ",
+      "value": "fun {d : ℕ} (f : (Fin d → Bool) → Bool) (τ : (Fin d → Bool) → ℕ) (x : Fin d → Bool) =>\n  ↑{y : Fin d → Bool | (τ y = τ x ∧ VoteTrees.ones y (τ y) = VoteTrees.ones x (τ x)) ∧ f y = true}.card /\n    ↑{y : Fin d → Bool | τ y = τ x ∧ VoteTrees.ones y (τ y) = VoteTrees.ones x (τ x)}.card",
+      "value_typed": "fun {d : ℕ} (f : (Fin d → Bool) → Bool) (τ : (Fin d → Bool) → ℕ) (x : Fin d → Bool) =>\n  (↑{y : Fin d → Bool | (τ y = τ x ∧ VoteTrees.ones y (τ y) = VoteTrees.ones x (τ x)) ∧ f y = true}.card : ℝ) /\n    (↑{y : Fin d → Bool | τ y = τ x ∧ VoteTrees.ones y (τ y) = VoteTrees.ones x (τ x)}.card : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.threshold",
+      "type": "(d : ℕ) → ℕ → ℕ → (Fin d → Bool) → Bool",
+      "value": "fun (d m k : ℕ) (x : Fin d → Bool) => decide (k ≤ VoteTrees.ones x m)"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.treeSize",
+      "type": "{d : ℕ} → ℝ → ((Fin d → Bool) → Bool) → ℕ",
+      "value": "fun {d : ℕ} (ε : ℝ) (f : (Fin d → Bool) → Bool) =>\n  sInf {L : ℕ | ∃ (g : VoteTrees.DTree d), g.ReadOnce ∧ VoteTrees.err g f ≤ ε ∧ g.leaves = L}"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.vote",
+      "type": "(d : ℕ) → ℕ → (Fin d → Bool) → Bool",
+      "value": "fun (d m : ℕ) => VoteTrees.threshold d m ((m + 1) / 2)"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.voteBudget",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (ε : ℝ) => VoteTrees.parityFactor d * VoteTrees.randSize ε (VoteTrees.vote d d)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "VoteTrees.windowCost",
+      "type": "ℕ → ℝ → ENNReal",
+      "value": "fun (K : ℕ) (z : ℝ) =>\n  ⨅ (μ : Fin (4 * K + 1) → PMF (VoteTrees.DTree (4 * K + 1))),\n    ⨅ (_ : VoteTrees.IsWindowForest K μ ∧ ↑K + z ≤ VoteTrees.forestReward K μ),\n      ENNReal.ofReal (VoteTrees.forestCost K μ)",
+      "value_typed": "fun (K : ℕ) (z : ℝ) =>\n  ⨅ (μ : Fin (4 * K + 1) → PMF (VoteTrees.DTree (4 * K + 1))),\n    ⨅ (_ : VoteTrees.IsWindowForest K μ ∧ (↑K : ℝ) + z ≤ VoteTrees.forestReward K μ),\n      ENNReal.ofReal (VoteTrees.forestCost K μ)"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.worstDepthErr",
+      "type": "{d : ℕ} → Set ((Fin d → Bool) → Bool) → ℕ → ℝ",
+      "value": "fun {d : ℕ} (C : Set ((Fin d → Bool) → Bool)) (r : ℕ) => sSup (VoteTrees.depthErr r '' C)"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.worstRandSize",
+      "type": "{d : ℕ} → Set ((Fin d → Bool) → Bool) → ℝ → ℝ",
+      "value": "fun {d : ℕ} (C : Set ((Fin d → Bool) → Bool)) (ε : ℝ) => sSup (VoteTrees.randSize ε '' C)"
+    },
+    {
+      "kind": "def",
+      "name": "VoteTrees.worstTreeSize",
+      "type": "{d : ℕ} → Set ((Fin d → Bool) → Bool) → ℝ → ℕ",
+      "value": "fun {d : ℕ} (C : Set ((Fin d → Bool) → Bool)) (ε : ℝ) => sSup (VoteTrees.treeSize ε '' C)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "VoteTrees.IsCentral",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.additive_term_expansion",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.additive_term_expansion",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.arcLevel",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.arcLevel",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.arcMass",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "VoteTrees.baseLevel",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.centralIndex",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.centralProb",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.comparison_to_vote",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.comparison_to_vote",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "VoteTrees.depthErr",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.err",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.even_factor_sharp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.even_factor_sharp",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "VoteTrees.finite_size_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.finite_size_bounds",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "VoteTrees.forestCost",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.forestReward",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.hardest_halfspace_size_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.layerMean",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.leadUnit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.leading_factor",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.leading_factor",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.log_size_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.log_size_law",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.mean",
+      "details": [
+        "ENNReal.toReal",
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.node_counts",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.odd_ratio_limit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.odd_vote_depth",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.odd_vote_depth",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.phase",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.posFrac",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.prefixErr",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.profile_criterion",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.randSize",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.restProb",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.rounding_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.rounding_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "VoteTrees.rounding_bound_sharp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.rounding_bound_sharp",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "VoteTrees.sizeBound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "VoteTrees.sizeScale",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.sizeScale",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.stopCost",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.stopErr",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.stopPosterior",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.treeSize",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.treeSize_eq_unrestricted",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.uniform_exponent",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.uniform_exponent",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.uniform_size_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.vote",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.vote_pair_comparison",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.vote_pair_comparison",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "VoteTrees.vote_size_fixed_error",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.vote_size_fixed_error",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.vote_stopping_formula",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.windowCost",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.worstDepthErr",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.worstRandSize",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.worstTreeSize",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "VoteTrees.worst_depth_error",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "VoteTrees.zero_error_maximum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.additive_term_expansion",
+      "statement": "∃ (K : ℝ), ∀ (d : ℕ), 1 ≤ d → ∀ (ε : ℝ), 0 ≤ ε → ε < 1 / 2 → |2 * ↑(VoteTrees.centralIndex (2 * VoteTrees.voteBudget d ε)) - (Real.logb 2 (VoteTrees.voteBudget d ε) + 1 / 2 * Real.logb 2 (1 + Real.logb 2 (VoteTrees.voteBudget d ε)))| ≤ K",
+      "statement_sha256": "5001b24294498372c06a97d078f787947297eca877570ad82430966b8a8f9d38",
+      "statement_typed": "∃ (K : ℝ), ∀ (d : ℕ), 1 ≤ d → ∀ (ε : ℝ), 0 ≤ ε → ε < 1 / 2 → |2 * (↑(VoteTrees.centralIndex (2 * VoteTrees.voteBudget d ε)) : ℝ) - (Real.logb 2 (VoteTrees.voteBudget d ε) + 1 / 2 * Real.logb 2 (1 + Real.logb 2 (VoteTrees.voteBudget d ε)))| ≤ K"
+    },
+    {
+      "name": "VoteTrees.comparison_to_vote",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → ∀ {ε : ℝ}, 0 ≤ ε → ε < 1 / 2 → ∀ {C : Set ((Fin d → Bool) → Bool)}, VoteTrees.IsTargetClass C → VoteTrees.randSize ε (VoteTrees.vote d d) ≤ VoteTrees.worstRandSize C ε ∧ VoteTrees.worstRandSize C ε ≤ VoteTrees.voteBudget d ε ∧ VoteTrees.worstTreeSize C ε ≤ ⌈VoteTrees.voteBudget d ε⌉₊ + min (d - 1) (2 * VoteTrees.centralIndex (2 * VoteTrees.voteBudget d ε) + 6) ∧ (Odd d → VoteTrees.treeSize ε (VoteTrees.vote d d) ≤ VoteTrees.worstTreeSize C ε ∧ VoteTrees.worstTreeSize C ε ≤ VoteTrees.treeSize ε (VoteTrees.vote d d) + min (d - 1) (2 * VoteTrees.centralIndex (2 * VoteTrees.voteBudget d ε) + 6))",
+      "statement_sha256": "91b1e06f8d9a1712151291ec8912e2d6b54c8fa68205c31fcf121f58729620a9"
+    },
+    {
+      "name": "VoteTrees.depth_law",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → ∀ (f : (Fin d → Bool) → Bool) (σ : Equiv.Perm (Fin d)) (c : Fin d → Bool), VoteTrees.IsAdmissible f σ c → ∀ r ≤ d, VoteTrees.depthErr r f = VoteTrees.prefixErr σ r f",
+      "statement_sha256": "5b13c2ceef4383f7c395940dad356a3ac667866bf2b0efd1d4a0ccd84f7ca6e1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.even_factor_sharp",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → 0 ≤ (1 - VoteTrees.centralProb m) / 2 ∧ (1 - VoteTrees.centralProb m) / 2 < 1 / 2 ∧ VoteTrees.randSize ((1 - VoteTrees.centralProb m) / 2) (VoteTrees.vote (2 * m) (2 * m)) = 1 ∧ VoteTrees.randSize ((1 - VoteTrees.centralProb m) / 2) (VoteTrees.vote (2 * m) (2 * m - 1)) = 2 - 1 / ↑(2 * m) ∧ ∀ (C : Set ((Fin (2 * m) → Bool) → Bool)), VoteTrees.IsTargetClass C → (2 - 1 / ↑(2 * m)) * VoteTrees.randSize ((1 - VoteTrees.centralProb m) / 2) (VoteTrees.vote (2 * m) (2 * m)) ≤ VoteTrees.worstRandSize C ((1 - VoteTrees.centralProb m) / 2)",
+      "statement_sha256": "b8d3430b2438a0feab3db764f98ee815b6c44d4c663eea097823a984ae27d8bb",
+      "statement_typed": "∀ {m : ℕ}, 1 ≤ m → 0 ≤ (1 - VoteTrees.centralProb m) / 2 ∧ (1 - VoteTrees.centralProb m) / 2 < 1 / 2 ∧ VoteTrees.randSize ((1 - VoteTrees.centralProb m) / 2) (VoteTrees.vote (2 * m) (2 * m)) = 1 ∧ VoteTrees.randSize ((1 - VoteTrees.centralProb m) / 2) (VoteTrees.vote (2 * m) (2 * m - 1)) = 2 - 1 / (↑(2 * m) : ℝ) ∧ ∀ (C : Set ((Fin (2 * m) → Bool) → Bool)), VoteTrees.IsTargetClass C → (2 - 1 / (↑(2 * m) : ℝ)) * VoteTrees.randSize ((1 - VoteTrees.centralProb m) / 2) (VoteTrees.vote (2 * m) (2 * m)) ≤ VoteTrees.worstRandSize C ((1 - VoteTrees.centralProb m) / 2)"
+    },
+    {
+      "name": "VoteTrees.exists_ordered_tree",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → ∀ (f : (Fin d → Bool) → Bool) (σ : Equiv.Perm (Fin d)) (c : Fin d → Bool), VoteTrees.IsAdmissible f σ c → ∀ (g : VoteTrees.DTree d), g.ReadOnce → ∃ (g' : VoteTrees.DTree d), VoteTrees.DTree.OrderedFrom σ g' 0 ∧ (∀ (j : ℕ), g'.splitsAt j = g.splitsAt j) ∧ VoteTrees.err g' f ≤ VoteTrees.err g f",
+      "statement_sha256": "d19dd8b4ce3a9fdbd80a6a6762c4962a9fc183d0530304ef6d1a01ff5c011623"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.finite_size_bounds",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → ∀ {ε : ℝ}, 0 ≤ ε → ε < 1 / 2 → ∀ {C : Set ((Fin d → Bool) → Bool)}, VoteTrees.IsTargetClass C → VoteTrees.arcMass (d / 2) (d / 2 + 1) = 1 ∧ IsLeast {i : ℕ | 1 - 2 * ε ≤ VoteTrees.arcMass (d / 2) i} (VoteTrees.arcLevel d ε) ∧ VoteTrees.baseLevel d ε + 1 ≤ VoteTrees.arcLevel d ε ∧ VoteTrees.arcLevel d ε ≤ VoteTrees.baseLevel d ε + 2 ∧ max 1 (↑(VoteTrees.baseLevel d ε - 1).centralBinom / 2) ≤ VoteTrees.randSize ε (VoteTrees.vote d d) ∧ VoteTrees.randSize ε (VoteTrees.vote d d) ≤ ↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) ∧ VoteTrees.treeSize ε (VoteTrees.vote d d) ≤ VoteTrees.worstTreeSize C ε ∧ VoteTrees.worstTreeSize C ε ≤ (VoteTrees.arcLevel d ε).centralBinom ∧ (VoteTrees.arcLevel d ε).centralBinom ≤ (VoteTrees.baseLevel d ε + 2).centralBinom",
+      "statement_sha256": "9e21ede7a809e2298f80724df66a6860bae4690c2e5583ecd24030a7c4fc792d",
+      "statement_typed": "∀ {d : ℕ}, 1 ≤ d → ∀ {ε : ℝ}, 0 ≤ ε → ε < 1 / 2 → ∀ {C : Set ((Fin d → Bool) → Bool)}, VoteTrees.IsTargetClass C → VoteTrees.arcMass (d / 2) (d / 2 + 1) = 1 ∧ IsLeast {i : ℕ | 1 - 2 * ε ≤ VoteTrees.arcMass (d / 2) i} (VoteTrees.arcLevel d ε) ∧ VoteTrees.baseLevel d ε + 1 ≤ VoteTrees.arcLevel d ε ∧ VoteTrees.arcLevel d ε ≤ VoteTrees.baseLevel d ε + 2 ∧ max 1 ((↑(VoteTrees.baseLevel d ε - 1).centralBinom : ℝ) / 2) ≤ VoteTrees.randSize ε (VoteTrees.vote d d) ∧ VoteTrees.randSize ε (VoteTrees.vote d d) ≤ (↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) : ℝ) ∧ VoteTrees.treeSize ε (VoteTrees.vote d d) ≤ VoteTrees.worstTreeSize C ε ∧ VoteTrees.worstTreeSize C ε ≤ (VoteTrees.arcLevel d ε).centralBinom ∧ (VoteTrees.arcLevel d ε).centralBinom ≤ (VoteTrees.baseLevel d ε + 2).centralBinom"
+    },
+    {
+      "name": "VoteTrees.halfspace_admissible",
+      "statement": "∀ {d : ℕ} (f : (Fin d → Bool) → Bool) (w : Fin d → ℝ) (θ : ℝ), (∀ (x : Fin d → Bool), f x = true ↔ θ ≤ ∑ i : Fin d, if x i = true then w i else 0) → ∀ (σ : Equiv.Perm (Fin d)), (∀ (i j : Fin d), i ≤ j → |w (σ j)| ≤ |w (σ i)|) → (VoteTrees.IsAdmissible f σ fun (i : Fin d) => decide (w i < 0)) ∧ VoteTrees.HasAdmissibleOrder f",
+      "statement_sha256": "1362f302152945ea5a2a36860c4d44a5c0cab1aa851a81954d209fc12fa8c83e",
+      "statement_typed": "∀ {d : ℕ} (f : (Fin d → Bool) → Bool) (w : Fin d → ℝ) (θ : ℝ), (∀ (x : Fin d → Bool), f x = true ↔ θ ≤ ∑ i : Fin d, if x i = true then w i else 0) → ∀ (σ : Equiv.Perm (Fin d)), (∀ (i j : Fin d), i ≤ j → |w ((σ : Fin d → Fin d) j)| ≤ |w ((σ : Fin d → Fin d) i)|) → (VoteTrees.IsAdmissible f σ fun (i : Fin d) => decide (w i < 0)) ∧ VoteTrees.HasAdmissibleOrder f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.hardest_halfspace_size_law",
+      "statement": "(∃ (K : ℝ), ∀ (d : ℕ), 1 ≤ d → ∀ (ε : ℝ), 0 ≤ ε → ε < 1 / 2 → ∀ (f : (Fin d → Bool) → Bool), VoteTrees.IsHalfspace f → ↑(VoteTrees.treeSize ε f) ≤ K * ↑(VoteTrees.treeSize ε (VoteTrees.vote d d))) ∧ (∃ (a : ℝ) (A : ℝ), 0 < a ∧ a ≤ A ∧ ∀ (d : ℕ), 1 ≤ d → ∀ (ε : ℝ), 0 ≤ ε → ε < 1 / 2 → a * VoteTrees.sizeScale d ε ≤ ↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) ∧ ↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) ≤ A * VoteTrees.sizeScale d ε ∧ a * VoteTrees.sizeScale d ε ≤ ↑(VoteTrees.worstTreeSize {f : (Fin d → Bool) → Bool | VoteTrees.IsHalfspace f} ε) ∧ ↑(VoteTrees.worstTreeSize {f : (Fin d → Bool) → Bool | VoteTrees.IsHalfspace f} ε) ≤ A * VoteTrees.sizeScale d ε) ∧ ∀ (ds : ℕ → ℕ) (es : ℕ → ℝ), (∀ (k : ℕ), Odd (ds k)) → (∀ (k : ℕ), 0 ≤ es k ∧ es k < 1 / 2) → Filter.Tendsto (fun (k : ℕ) => ↑(VoteTrees.treeSize (es k) (VoteTrees.vote (ds k) (ds k)))) Filter.atTop Filter.atTop → Filter.Tendsto (fun (k : ℕ) => ↑(VoteTrees.worstTreeSize {f : (Fin (ds k) → Bool) → Bool | VoteTrees.IsHalfspace f} (es k)) / ↑(VoteTrees.treeSize (es k) (VoteTrees.vote (ds k) (ds k)))) Filter.atTop (nhds 1)",
+      "statement_sha256": "5699eeb8168c48a4ae595de89c584d121670237228f66438c211599a0dbb6e8d",
+      "statement_typed": "(∃ (K : ℝ), ∀ (d : ℕ), 1 ≤ d → ∀ (ε : ℝ), 0 ≤ ε → ε < 1 / 2 → ∀ (f : (Fin d → Bool) → Bool), VoteTrees.IsHalfspace f → (↑(VoteTrees.treeSize ε f) : ℝ) ≤ K * (↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) : ℝ)) ∧ (∃ (a : ℝ) (A : ℝ), 0 < a ∧ a ≤ A ∧ ∀ (d : ℕ), 1 ≤ d → ∀ (ε : ℝ), 0 ≤ ε → ε < 1 / 2 → a * VoteTrees.sizeScale d ε ≤ (↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) : ℝ) ∧ (↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) : ℝ) ≤ A * VoteTrees.sizeScale d ε ∧ a * VoteTrees.sizeScale d ε ≤ (↑(VoteTrees.worstTreeSize {f : (Fin d → Bool) → Bool | VoteTrees.IsHalfspace f} ε) : ℝ) ∧ (↑(VoteTrees.worstTreeSize {f : (Fin d → Bool) → Bool | VoteTrees.IsHalfspace f} ε) : ℝ) ≤ A * VoteTrees.sizeScale d ε) ∧ ∀ (ds : ℕ → ℕ) (es : ℕ → ℝ), (∀ (k : ℕ), Odd (ds k)) → (∀ (k : ℕ), 0 ≤ es k ∧ es k < 1 / 2) → Filter.Tendsto (fun (k : ℕ) => (↑(VoteTrees.treeSize (es k) (VoteTrees.vote (ds k) (ds k))) : ℝ)) Filter.atTop Filter.atTop → Filter.Tendsto (fun (k : ℕ) => (↑(VoteTrees.worstTreeSize {f : (Fin (ds k) → Bool) → Bool | VoteTrees.IsHalfspace f} (es k)) : ℝ) / (↑(VoteTrees.treeSize (es k) (VoteTrees.vote (ds k) (ds k))) : ℝ)) Filter.atTop (nhds 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.leading_factor",
+      "statement": "∃ (F : ℝ → ℝ), Continuous F ∧ ConvexOn ℝ Set.univ F ∧ (∀ (z : ℝ), 0 < F z) ∧ (∀ (z : ℝ), F (z + 1) = 4 * F z) ∧ (∃ (z₀ : ℝ), ∀ z ∈ Set.Icc z₀ (z₀ + 1 / 4), F z = F z₀ + 2 * (z - z₀)) ∧ (¬∃ (c : ℝ), ∀ (z : ℝ), 4 ^ (-z) * F z = c) ∧ (∀ (a b : ℝ), 0 < a → a ≤ b → b < 1 / 2 → ∀ (δ : ℝ), 0 < δ → ∃ (D : ℕ), ∀ (d : ℕ), D ≤ d → ∀ ε ∈ Set.Icc a b, |↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) / VoteTrees.leadUnit d ε - F (VoteTrees.phase d ε)| ≤ δ ∧ |VoteTrees.randSize ε (VoteTrees.vote d d) / VoteTrees.leadUnit d ε - F (VoteTrees.phase d ε)| ≤ δ ∧ (Odd d → ∀ (C : Set ((Fin d → Bool) → Bool)), VoteTrees.IsTargetClass C → |↑(VoteTrees.worstTreeSize C ε) / VoteTrees.leadUnit d ε - F (VoteTrees.phase d ε)| ≤ δ ∧ |VoteTrees.worstRandSize C ε / VoteTrees.leadUnit d ε - F (VoteTrees.phase d ε)| ≤ δ)) ∧ ∀ (H : ℕ), 1 ≤ H → ∃ (A : ℝ), 0 < A ∧ ∃ (K₀ : ℕ), ∀ (K : ℕ), K₀ ≤ K → ∀ (z : ℝ), |z| ≤ ↑H → VoteTrees.windowCost K z ≠ ⊤ ∧ |(VoteTrees.windowCost K z).toReal - F z| ≤ A * 2 ^ (-↑K)",
+      "statement_sha256": "cfd692e222eeafac15a00be0b6bc685810b065865435f2f4ebaf6f3379d64638",
+      "statement_typed": "∃ (F : ℝ → ℝ), Continuous F ∧ ConvexOn ℝ Set.univ F ∧ (∀ (z : ℝ), 0 < F z) ∧ (∀ (z : ℝ), F (z + 1) = 4 * F z) ∧ (∃ (z₀ : ℝ), ∀ z ∈ Set.Icc z₀ (z₀ + 1 / 4), F z = F z₀ + 2 * (z - z₀)) ∧ (¬∃ (c : ℝ), ∀ (z : ℝ), 4 ^ (-z) * F z = c) ∧ (∀ (a b : ℝ), 0 < a → a ≤ b → b < 1 / 2 → ∀ (δ : ℝ), 0 < δ → ∃ (D : ℕ), ∀ (d : ℕ), D ≤ d → ∀ ε ∈ Set.Icc a b, |(↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) : ℝ) / VoteTrees.leadUnit d ε - F (VoteTrees.phase d ε)| ≤ δ ∧ |VoteTrees.randSize ε (VoteTrees.vote d d) / VoteTrees.leadUnit d ε - F (VoteTrees.phase d ε)| ≤ δ ∧ (Odd d → ∀ (C : Set ((Fin d → Bool) → Bool)), VoteTrees.IsTargetClass C → |(↑(VoteTrees.worstTreeSize C ε) : ℝ) / VoteTrees.leadUnit d ε - F (VoteTrees.phase d ε)| ≤ δ ∧ |VoteTrees.worstRandSize C ε / VoteTrees.leadUnit d ε - F (VoteTrees.phase d ε)| ≤ δ)) ∧ ∀ (H : ℕ), 1 ≤ H → ∃ (A : ℝ), 0 < A ∧ ∃ (K₀ : ℕ), ∀ (K : ℕ), K₀ ≤ K → ∀ (z : ℝ), |z| ≤ (↑H : ℝ) → VoteTrees.windowCost K z ≠ ⊤ ∧ |(VoteTrees.windowCost K z).toReal - F z| ≤ A * 2 ^ (-(↑K : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.log_size_law",
+      "statement": "∃ (K : ℝ), ∀ (d : ℕ), 1 ≤ d → ∀ (ε : ℝ), 0 ≤ ε → ε < 1 / 2 → ∀ (C : Set ((Fin d → Bool) → Bool)), VoteTrees.IsTargetClass C → |Real.logb 2 ↑(VoteTrees.worstTreeSize C ε) - (VoteTrees.cosSq ε * ↑d - 1 / 2 * Real.logb 2 (1 + VoteTrees.cosSq ε * ↑d))| ≤ K ∧ |Real.logb 2 ↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) - (VoteTrees.cosSq ε * ↑d - 1 / 2 * Real.logb 2 (1 + VoteTrees.cosSq ε * ↑d))| ≤ K ∧ |Real.logb 2 (VoteTrees.randSize ε (VoteTrees.vote d d)) - (VoteTrees.cosSq ε * ↑d - 1 / 2 * Real.logb 2 (1 + VoteTrees.cosSq ε * ↑d))| ≤ K",
+      "statement_sha256": "babf0c41bcf764623135c7091862c3e85f0c769dbe5311a699d80e4dd6c61e6f",
+      "statement_typed": "∃ (K : ℝ), ∀ (d : ℕ), 1 ≤ d → ∀ (ε : ℝ), 0 ≤ ε → ε < 1 / 2 → ∀ (C : Set ((Fin d → Bool) → Bool)), VoteTrees.IsTargetClass C → |Real.logb 2 (↑(VoteTrees.worstTreeSize C ε) : ℝ) - (VoteTrees.cosSq ε * (↑d : ℝ) - 1 / 2 * Real.logb 2 (1 + VoteTrees.cosSq ε * (↑d : ℝ)))| ≤ K ∧ |Real.logb 2 (↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) : ℝ) - (VoteTrees.cosSq ε * (↑d : ℝ) - 1 / 2 * Real.logb 2 (1 + VoteTrees.cosSq ε * (↑d : ℝ)))| ≤ K ∧ |Real.logb 2 (VoteTrees.randSize ε (VoteTrees.vote d d)) - (VoteTrees.cosSq ε * (↑d : ℝ) - 1 / 2 * Real.logb 2 (1 + VoteTrees.cosSq ε * (↑d : ℝ)))| ≤ K"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.node_counts",
+      "statement": "∀ {d : ℕ}, (∀ (g : VoteTrees.DTree d), g.ReadOnce → g.leaves = 1 + ∑ j ∈ Finset.range d, g.splitsAt j ∧ ∀ (j : ℕ), ↑{x : Fin d → Bool | j < g.asked x}.card / 2 ^ d = ↑(g.splitsAt j) / 2 ^ j) ∧ ∀ (G : PMF (VoteTrees.DTree d)), VoteTrees.IsRandomTree G → VoteTrees.meanLeaves G = 1 + ∑ j ∈ Finset.range d, VoteTrees.meanSplits G j ∧ ∀ (j : ℕ), (VoteTrees.mean G fun (g : VoteTrees.DTree d) => ↑{x : Fin d → Bool | j < g.asked x}.card / 2 ^ d) = VoteTrees.meanSplits G j / 2 ^ j",
+      "statement_sha256": "39314d1021158b1a0ceb25bc63f6958956a413674a1f6c77fb3c55149e534369",
+      "statement_typed": "∀ {d : ℕ}, (∀ (g : VoteTrees.DTree d), g.ReadOnce → g.leaves = 1 + ∑ j ∈ Finset.range d, g.splitsAt j ∧ ∀ (j : ℕ), (↑{x : Fin d → Bool | j < g.asked x}.card : ℝ) / 2 ^ d = (↑(g.splitsAt j) : ℝ) / 2 ^ j) ∧ ∀ (G : PMF (VoteTrees.DTree d)), VoteTrees.IsRandomTree G → VoteTrees.meanLeaves G = 1 + ∑ j ∈ Finset.range d, VoteTrees.meanSplits G j ∧ ∀ (j : ℕ), (VoteTrees.mean G fun (g : VoteTrees.DTree d) => (↑{x : Fin d → Bool | j < g.asked x}.card : ℝ) / 2 ^ d) = VoteTrees.meanSplits G j / 2 ^ j"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.odd_ratio_limit",
+      "statement": "(∀ (ds : ℕ → ℕ) (es : ℕ → ℝ) (Cs : (k : ℕ) → Set ((Fin (ds k) → Bool) → Bool)), (∀ (k : ℕ), Odd (ds k)) → (∀ (k : ℕ), 0 ≤ es k ∧ es k < 1 / 2) → (∀ (k : ℕ), VoteTrees.IsTargetClass (Cs k)) → (Filter.Tendsto (fun (k : ℕ) => ↑(VoteTrees.treeSize (es k) (VoteTrees.vote (ds k) (ds k)))) Filter.atTop Filter.atTop ↔ Filter.Tendsto (fun (k : ℕ) => VoteTrees.cosSq (es k) * ↑(ds k)) Filter.atTop Filter.atTop) ∧ (Filter.Tendsto (fun (k : ℕ) => VoteTrees.cosSq (es k) * ↑(ds k)) Filter.atTop Filter.atTop → Filter.Tendsto (fun (k : ℕ) => ↑(VoteTrees.worstTreeSize (Cs k) (es k)) / ↑(VoteTrees.treeSize (es k) (VoteTrees.vote (ds k) (ds k)))) Filter.atTop (nhds 1))) ∧ ∀ (e : ℝ), 0 ≤ e → e < 1 / 2 → ∀ (δ : ℝ), 0 < δ → ∃ (D : ℕ), ∀ (d : ℕ), D ≤ d → Odd d → ∀ (ε : ℝ), 0 ≤ ε → ε ≤ e → ∀ (C : Set ((Fin d → Bool) → Bool)), VoteTrees.IsTargetClass C → |↑(VoteTrees.worstTreeSize C ε) / ↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) - 1| ≤ δ",
+      "statement_sha256": "8a0b59313f6fa6eb7403552a04abc8ab72db1e486be48ac9084ad597174473e0",
+      "statement_typed": "(∀ (ds : ℕ → ℕ) (es : ℕ → ℝ) (Cs : (k : ℕ) → Set ((Fin (ds k) → Bool) → Bool)), (∀ (k : ℕ), Odd (ds k)) → (∀ (k : ℕ), 0 ≤ es k ∧ es k < 1 / 2) → (∀ (k : ℕ), VoteTrees.IsTargetClass (Cs k)) → (Filter.Tendsto (fun (k : ℕ) => (↑(VoteTrees.treeSize (es k) (VoteTrees.vote (ds k) (ds k))) : ℝ)) Filter.atTop Filter.atTop ↔ Filter.Tendsto (fun (k : ℕ) => VoteTrees.cosSq (es k) * (↑(ds k) : ℝ)) Filter.atTop Filter.atTop) ∧ (Filter.Tendsto (fun (k : ℕ) => VoteTrees.cosSq (es k) * (↑(ds k) : ℝ)) Filter.atTop Filter.atTop → Filter.Tendsto (fun (k : ℕ) => (↑(VoteTrees.worstTreeSize (Cs k) (es k)) : ℝ) / (↑(VoteTrees.treeSize (es k) (VoteTrees.vote (ds k) (ds k))) : ℝ)) Filter.atTop (nhds 1))) ∧ ∀ (e : ℝ), 0 ≤ e → e < 1 / 2 → ∀ (δ : ℝ), 0 < δ → ∃ (D : ℕ), ∀ (d : ℕ), D ≤ d → Odd d → ∀ (ε : ℝ), 0 ≤ ε → ε ≤ e → ∀ (C : Set ((Fin d → Bool) → Bool)), VoteTrees.IsTargetClass C → |(↑(VoteTrees.worstTreeSize C ε) : ℝ) / (↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) : ℝ) - 1| ≤ δ"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.odd_vote_depth",
+      "statement": "∀ {d : ℕ}, Odd d → ∀ {ε : ℝ}, 0 ≤ ε → ε < 1 / 2 → ∃ (g : VoteTrees.DTree d), g.ReadOnce ∧ VoteTrees.err g (VoteTrees.vote d d) ≤ ε ∧ g.leaves = VoteTrees.treeSize ε (VoteTrees.vote d d) ∧ g.depth ≤ 4 * VoteTrees.centralIndex ↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) + 2 * ⌈Real.logb 2 (2 * ↑(VoteTrees.centralIndex ↑(VoteTrees.treeSize ε (VoteTrees.vote d d))) + 1)⌉₊ + 2",
+      "statement_sha256": "d4d1da523057c922f544dcc80240489d58ab3389962d96ec3987ac4bf9ef0fad",
+      "statement_typed": "∀ {d : ℕ}, Odd d → ∀ {ε : ℝ}, 0 ≤ ε → ε < 1 / 2 → ∃ (g : VoteTrees.DTree d), g.ReadOnce ∧ VoteTrees.err g (VoteTrees.vote d d) ≤ ε ∧ g.leaves = VoteTrees.treeSize ε (VoteTrees.vote d d) ∧ g.depth ≤ 4 * VoteTrees.centralIndex (↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) : ℝ) + 2 * ⌈Real.logb 2 (2 * (↑(VoteTrees.centralIndex (↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) : ℝ)) : ℝ) + 1)⌉₊ + 2"
+    },
+    {
+      "name": "VoteTrees.odd_vote_transfer",
+      "statement": "∀ {d : ℕ}, Odd d → ∀ (f : (Fin d → Bool) → Bool) (σ : Equiv.Perm (Fin d)) (c : Fin d → Bool), VoteTrees.IsAdmissible f σ c → ∀ (G : PMF (VoteTrees.DTree d)), VoteTrees.IsRandomTree G → ∃ (F : PMF (VoteTrees.DTree d)), VoteTrees.IsRandomOrderedTree σ F ∧ VoteTrees.ProfileLE F f G (VoteTrees.vote d d)",
+      "statement_sha256": "8416fc39c22fcc731c247990551e76d9093a8ea6776f38d9dcc46ffa02858636"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.optima_attained",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → (∀ (ε : ℝ) (f : (Fin d → Bool) → Bool), 0 ≤ ε → IsLeast {L : ℕ | ∃ (g : VoteTrees.DTree d), g.ReadOnce ∧ VoteTrees.err g f ≤ ε ∧ g.leaves = L} (VoteTrees.treeSize ε f) ∧ IsLeast {L : ℝ | ∃ (G : PMF (VoteTrees.DTree d)), VoteTrees.IsRandomTree G ∧ VoteTrees.meanErr G f ≤ ε ∧ VoteTrees.meanLeaves G = L} (VoteTrees.randSize ε f)) ∧ (∀ (r : ℕ) (f : (Fin d → Bool) → Bool), IsLeast {e : ℝ | ∃ (g : VoteTrees.DTree d), g.ReadOnce ∧ g.depth ≤ r ∧ VoteTrees.err g f = e} (VoteTrees.depthErr r f)) ∧ (∀ (C : Set ((Fin d → Bool) → Bool)), VoteTrees.IsTargetClass C → (∀ (ε : ℝ), 0 ≤ ε → IsGreatest (VoteTrees.treeSize ε '' C) (VoteTrees.worstTreeSize C ε) ∧ IsGreatest (VoteTrees.randSize ε '' C) (VoteTrees.worstRandSize C ε)) ∧ ∀ (r : ℕ), IsGreatest (VoteTrees.depthErr r '' C) (VoteTrees.worstDepthErr C r)) ∧ ∀ (K : ℕ) (z : ℝ), VoteTrees.windowCost K z ≠ ⊤ → ∃ (μ : Fin (4 * K + 1) → PMF (VoteTrees.DTree (4 * K + 1))), VoteTrees.IsWindowForest K μ ∧ ↑K + z ≤ VoteTrees.forestReward K μ ∧ VoteTrees.windowCost K z = ENNReal.ofReal (VoteTrees.forestCost K μ)",
+      "statement_sha256": "15fc717e9e0a4c3fd9cd33250fbf57078c6b34857d719a45813216ef105a637f",
+      "statement_typed": "∀ {d : ℕ}, 1 ≤ d → (∀ (ε : ℝ) (f : (Fin d → Bool) → Bool), 0 ≤ ε → IsLeast {L : ℕ | ∃ (g : VoteTrees.DTree d), g.ReadOnce ∧ VoteTrees.err g f ≤ ε ∧ g.leaves = L} (VoteTrees.treeSize ε f) ∧ IsLeast {L : ℝ | ∃ (G : PMF (VoteTrees.DTree d)), VoteTrees.IsRandomTree G ∧ VoteTrees.meanErr G f ≤ ε ∧ VoteTrees.meanLeaves G = L} (VoteTrees.randSize ε f)) ∧ (∀ (r : ℕ) (f : (Fin d → Bool) → Bool), IsLeast {e : ℝ | ∃ (g : VoteTrees.DTree d), g.ReadOnce ∧ g.depth ≤ r ∧ VoteTrees.err g f = e} (VoteTrees.depthErr r f)) ∧ (∀ (C : Set ((Fin d → Bool) → Bool)), VoteTrees.IsTargetClass C → (∀ (ε : ℝ), 0 ≤ ε → IsGreatest (VoteTrees.treeSize ε '' C) (VoteTrees.worstTreeSize C ε) ∧ IsGreatest (VoteTrees.randSize ε '' C) (VoteTrees.worstRandSize C ε)) ∧ ∀ (r : ℕ), IsGreatest (VoteTrees.depthErr r '' C) (VoteTrees.worstDepthErr C r)) ∧ ∀ (K : ℕ) (z : ℝ), VoteTrees.windowCost K z ≠ ⊤ → ∃ (μ : Fin (4 * K + 1) → PMF (VoteTrees.DTree (4 * K + 1))), VoteTrees.IsWindowForest K μ ∧ (↑K : ℝ) + z ≤ VoteTrees.forestReward K μ ∧ VoteTrees.windowCost K z = ENNReal.ofReal (VoteTrees.forestCost K μ)"
+    },
+    {
+      "name": "VoteTrees.profile_criterion",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → ∀ (f : (Fin d → Bool) → Bool) (σ : Equiv.Perm (Fin d)) (c : Fin d → Bool), VoteTrees.IsAdmissible f σ c → ∀ k ≤ d + 1, (∀ (G : PMF (VoteTrees.DTree d)), VoteTrees.IsRandomTree G → ∃ (F : PMF (VoteTrees.DTree d)), VoteTrees.IsRandomOrderedTree σ F ∧ VoteTrees.ProfileLE F f G (VoteTrees.threshold d d k)) ↔ |VoteTrees.posFrac (VoteTrees.threshold d d k) - 1 / 2| ≤ |VoteTrees.posFrac f - 1 / 2|",
+      "statement_sha256": "7d88415db01e36596e4dac5183be45b8acf9bab311c67fd5941576dde835b6bf"
+    },
+    {
+      "name": "VoteTrees.rounding_bound",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → ∀ {ε : ℝ}, 0 ≤ ε → ε < 1 / 2 → ∀ (f : (Fin d → Bool) → Bool), VoteTrees.HasAdmissibleOrder f → VoteTrees.treeSize ε f ≤ ⌈VoteTrees.randSize ε f⌉₊ + (d - 1)",
+      "statement_sha256": "848901a219ca97c5fd087b5dd0deb38f948d1e367154e909354d334e2163cb53"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.rounding_bound_sharp",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → VoteTrees.HasAdmissibleOrder (VoteTrees.threshold d d d) ∧ 0 ≤ (1 - 1 / ↑d) / 2 ^ d ∧ (1 - 1 / ↑d) / 2 ^ d < 1 / 2 ∧ VoteTrees.treeSize ((1 - 1 / ↑d) / 2 ^ d) (VoteTrees.threshold d d d) = ⌈VoteTrees.randSize ((1 - 1 / ↑d) / 2 ^ d) (VoteTrees.threshold d d d)⌉₊ + (d - 1)",
+      "statement_sha256": "4699e42f5e85b2be62d61278a299e1deaefc9c3e4847df547c4d000ee03257a6",
+      "statement_typed": "∀ {d : ℕ}, 1 ≤ d → VoteTrees.HasAdmissibleOrder (VoteTrees.threshold d d d) ∧ 0 ≤ (1 - 1 / (↑d : ℝ)) / 2 ^ d ∧ (1 - 1 / (↑d : ℝ)) / 2 ^ d < 1 / 2 ∧ VoteTrees.treeSize ((1 - 1 / (↑d : ℝ)) / 2 ^ d) (VoteTrees.threshold d d d) = ⌈VoteTrees.randSize ((1 - 1 / (↑d : ℝ)) / 2 ^ d) (VoteTrees.threshold d d d)⌉₊ + (d - 1)"
+    },
+    {
+      "name": "VoteTrees.treeSize_eq_unrestricted",
+      "statement": "∀ {d : ℕ} (ε : ℝ) (f : (Fin d → Bool) → Bool), VoteTrees.treeSize ε f = sInf {L : ℕ | ∃ (g : VoteTrees.DTree d), VoteTrees.err g f ≤ ε ∧ g.leaves = L}",
+      "statement_sha256": "a94d712fc0f3df30be814356c915cd113446fc00814f7681af9afde437388c92"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.uniform_exponent",
+      "statement": "∀ (δ : ℝ), 0 < δ → ∃ (D : ℕ), ∀ (d : ℕ), D ≤ d → 1 ≤ d → ∀ (ε : ℝ), 0 ≤ ε → ε < 1 / 2 → ∀ (C : Set ((Fin d → Bool) → Bool)), VoteTrees.IsTargetClass C → |Real.logb 2 ↑(VoteTrees.worstTreeSize C ε) / ↑d - VoteTrees.cosSq ε| ≤ δ ∧ ∀ f ∈ C, Real.logb 2 ↑(VoteTrees.treeSize ε f) ≤ VoteTrees.cosSq ε * ↑d + δ * ↑d",
+      "statement_sha256": "a0eab5da27071640d9d2f23a8d213f8883bf7c224b0b6c9ce7591172378e6428",
+      "statement_typed": "∀ (δ : ℝ), 0 < δ → ∃ (D : ℕ), ∀ (d : ℕ), D ≤ d → 1 ≤ d → ∀ (ε : ℝ), 0 ≤ ε → ε < 1 / 2 → ∀ (C : Set ((Fin d → Bool) → Bool)), VoteTrees.IsTargetClass C → |Real.logb 2 (↑(VoteTrees.worstTreeSize C ε) : ℝ) / (↑d : ℝ) - VoteTrees.cosSq ε| ≤ δ ∧ ∀ f ∈ C, Real.logb 2 (↑(VoteTrees.treeSize ε f) : ℝ) ≤ VoteTrees.cosSq ε * (↑d : ℝ) + δ * (↑d : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.uniform_size_law",
+      "statement": "∃ (a : ℝ) (A : ℝ), 0 < a ∧ a ≤ A ∧ ∀ (d : ℕ), 1 ≤ d → ∀ (ε : ℝ), 0 ≤ ε → ε < 1 / 2 → ∀ (C : Set ((Fin d → Bool) → Bool)), VoteTrees.IsTargetClass C → a * VoteTrees.sizeScale d ε ≤ VoteTrees.randSize ε (VoteTrees.vote d d) ∧ VoteTrees.randSize ε (VoteTrees.vote d d) ≤ ↑(VoteTrees.worstTreeSize C ε) ∧ ↑(VoteTrees.worstTreeSize C ε) ≤ A * VoteTrees.sizeScale d ε",
+      "statement_sha256": "acb27cd184c4efc6e40d5ddbadcd905c6ee41109a476de683dfa8ff9670e6da6",
+      "statement_typed": "∃ (a : ℝ) (A : ℝ), 0 < a ∧ a ≤ A ∧ ∀ (d : ℕ), 1 ≤ d → ∀ (ε : ℝ), 0 ≤ ε → ε < 1 / 2 → ∀ (C : Set ((Fin d → Bool) → Bool)), VoteTrees.IsTargetClass C → a * VoteTrees.sizeScale d ε ≤ VoteTrees.randSize ε (VoteTrees.vote d d) ∧ VoteTrees.randSize ε (VoteTrees.vote d d) ≤ (↑(VoteTrees.worstTreeSize C ε) : ℝ) ∧ (↑(VoteTrees.worstTreeSize C ε) : ℝ) ≤ A * VoteTrees.sizeScale d ε"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.vote_pair_comparison",
+      "statement": "∀ (ε : ℝ), 0 < ε → ε < 1 / 2 → ∀ (S : ℕ → ℕ → ℝ), VoteTrees.IsVoteSize ε S → (∀ b < 2 / (1 + 3 * VoteTrees.cosSq ε), ∀ᶠ (m : ℕ) in Filter.atTop, b < S (2 * m) (2 * m - 1) / S (2 * m) (2 * m)) ∧ Filter.Tendsto (fun (h : ℕ) => (∏ m ∈ Finset.Icc 1 h, S (2 * m) (2 * m - 1) / S (2 * m) (2 * m)) ^ (1 / ↑h)) Filter.atTop (nhds (2 ^ (1 - 2 * VoteTrees.cosSq ε))) ∧ (VoteTrees.cosSq ε < 1 / 3 → ∀ᶠ (m : ℕ) in Filter.atTop, S (2 * m) (2 * m) < S (2 * m) (2 * m - 1)) ∧ (1 / 4 < ε → ∃ᶠ (m : ℕ) in Filter.atTop, S (2 * m) (2 * m) < S (2 * m) (2 * m - 1))",
+      "statement_sha256": "444aa16eccdec368feb2b13f23d2ce061b79c5831be29e65e0e091acbad0ddeb",
+      "statement_typed": "∀ (ε : ℝ), 0 < ε → ε < 1 / 2 → ∀ (S : ℕ → ℕ → ℝ), VoteTrees.IsVoteSize ε S → (∀ b < 2 / (1 + 3 * VoteTrees.cosSq ε), ∀ᶠ (m : ℕ) in Filter.atTop, b < S (2 * m) (2 * m - 1) / S (2 * m) (2 * m)) ∧ Filter.Tendsto (fun (h : ℕ) => (∏ m ∈ Finset.Icc 1 h, S (2 * m) (2 * m - 1) / S (2 * m) (2 * m)) ^ (1 / (↑h : ℝ))) Filter.atTop (nhds (2 ^ (1 - 2 * VoteTrees.cosSq ε))) ∧ (VoteTrees.cosSq ε < 1 / 3 → ∀ᶠ (m : ℕ) in Filter.atTop, S (2 * m) (2 * m) < S (2 * m) (2 * m - 1)) ∧ (1 / 4 < ε → ∃ᶠ (m : ℕ) in Filter.atTop, S (2 * m) (2 * m) < S (2 * m) (2 * m - 1))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.vote_size_fixed_error",
+      "statement": "∀ (ε : ℝ), 0 < ε → ε < 1 / 2 → ∃ (a : ℝ) (A : ℝ), 0 < a ∧ a ≤ A ∧ ∀ (d : ℕ), 1 ≤ d → a * (2 ^ (VoteTrees.cosSq ε * ↑d) / √↑d) ≤ ↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) ∧ ↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) ≤ A * (2 ^ (VoteTrees.cosSq ε * ↑d) / √↑d)",
+      "statement_sha256": "e2b3937e2a3f71547e997f761072d9c53ea96c6c25475a8726b278b5d1dea258",
+      "statement_typed": "∀ (ε : ℝ), 0 < ε → ε < 1 / 2 → ∃ (a : ℝ) (A : ℝ), 0 < a ∧ a ≤ A ∧ ∀ (d : ℕ), 1 ≤ d → a * (2 ^ (VoteTrees.cosSq ε * (↑d : ℝ)) / √(↑d : ℝ)) ≤ (↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) : ℝ) ∧ (↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) : ℝ) ≤ A * (2 ^ (VoteTrees.cosSq ε * (↑d : ℝ)) / √(↑d : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.vote_stopping_formula",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → ∀ {ε : ℝ}, 0 ≤ ε → ε < 1 / 2 → IsLeast {L : ℝ | ∃ (τ : (Fin d → Bool) → ℕ), VoteTrees.IsStoppingRule τ ∧ VoteTrees.stopErr (VoteTrees.vote d d) τ ≤ ε ∧ VoteTrees.stopCost τ = L} ↑(VoteTrees.treeSize ε (VoteTrees.vote d d))",
+      "statement_sha256": "70c8f113d85e45fce5965794f2e23016a0e39f1e386f37e875b216b89605189a",
+      "statement_typed": "∀ {d : ℕ}, 1 ≤ d → ∀ {ε : ℝ}, 0 ≤ ε → ε < 1 / 2 → IsLeast {L : ℝ | ∃ (τ : (Fin d → Bool) → ℕ), VoteTrees.IsStoppingRule τ ∧ VoteTrees.stopErr (VoteTrees.vote d d) τ ≤ ε ∧ VoteTrees.stopCost τ = L} (↑(VoteTrees.treeSize ε (VoteTrees.vote d d)) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.worst_depth_error",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → ∀ {C : Set ((Fin d → Bool) → Bool)}, VoteTrees.IsTargetClass C → VoteTrees.worstDepthErr C d = 0 ∧ ∀ (r s : ℕ), Odd s → r + s ≤ d → d ≤ r + s + 1 → VoteTrees.worstDepthErr C r = VoteTrees.depthErr r (VoteTrees.vote d (r + s)) ∧ VoteTrees.depthErr r (VoteTrees.vote d (r + s)) = (∑ j ∈ Finset.range (r + 1), ↑(r.choose j) * min (VoteTrees.restProb s (r + s) j) (1 - VoteTrees.restProb s (r + s) j)) / 2 ^ r",
+      "statement_sha256": "383e8cefa1246f8877965a531df81ea333d0bf133e9d06ffcd7516d640fe2b89",
+      "statement_typed": "∀ {d : ℕ}, 1 ≤ d → ∀ {C : Set ((Fin d → Bool) → Bool)}, VoteTrees.IsTargetClass C → VoteTrees.worstDepthErr C d = 0 ∧ ∀ (r s : ℕ), Odd s → r + s ≤ d → d ≤ r + s + 1 → VoteTrees.worstDepthErr C r = VoteTrees.depthErr r (VoteTrees.vote d (r + s)) ∧ VoteTrees.depthErr r (VoteTrees.vote d (r + s)) = (∑ j ∈ Finset.range (r + 1), (↑(r.choose j) : ℝ) * min (VoteTrees.restProb s (r + s) j) (1 - VoteTrees.restProb s (r + s) j)) / 2 ^ r"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "VoteTrees.zero_error_bound",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → ∀ (f : (Fin d → Bool) → Bool), Monotone f → ↑(VoteTrees.treeSize 0 f) ≤ VoteTrees.sizeBound f ∧ (↑(VoteTrees.treeSize 0 f) = VoteTrees.sizeBound f ↔ ∃ k ≤ d + 1, f = VoteTrees.threshold d d k)",
+      "statement_sha256": "bb423f0d05cf4982a99aa211da254eb23b98c0cb87c8a96c2687dd97ab5fa1c7",
+      "statement_typed": "∀ {d : ℕ}, 1 ≤ d → ∀ (f : (Fin d → Bool) → Bool), Monotone f → (↑(VoteTrees.treeSize 0 f) : ℝ) ≤ VoteTrees.sizeBound f ∧ ((↑(VoteTrees.treeSize 0 f) : ℝ) = VoteTrees.sizeBound f ↔ ∃ k ≤ d + 1, f = VoteTrees.threshold d d k)"
+    },
+    {
+      "name": "VoteTrees.zero_error_maximum",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → ∀ {C : Set ((Fin d → Bool) → Bool)}, VoteTrees.IsTargetClass C → IsGreatest (VoteTrees.treeSize 0 '' {f : (Fin d → Bool) → Bool | Monotone f}) ((d + 1).choose ((d + 1) / 2)) ∧ VoteTrees.worstTreeSize C 0 = (d + 1).choose ((d + 1) / 2) ∧ (∀ (f : (Fin d → Bool) → Bool), Monotone f → (VoteTrees.treeSize 0 f = (d + 1).choose ((d + 1) / 2) ↔ VoteTrees.IsCentral f)) ∧ ∀ (f : (Fin d → Bool) → Bool), f ∈ C ∧ VoteTrees.treeSize 0 f = (d + 1).choose ((d + 1) / 2) ↔ ∃ (g : (Fin d → Bool) → Bool) (c : Fin d → Bool), VoteTrees.IsCentral g ∧ f = fun (x : Fin d → Bool) => g fun (i : Fin d) => x i ^^ c i",
+      "statement_sha256": "b6922a42e80a6d78e8357c990e54dfcabd08263c2e8a04f059f8b66a8a6345b4"
+    }
+  ]
+}

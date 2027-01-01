@@ -1,0 +1,109 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "How many leaves does the hardest halfspace need?",
+  "description": "Every halfspace on d uniform random bits can be approximated by a decision tree with at most a constant times as many leaves as the equal-weight vote needs at the same error. The constant depends neither on d nor on the error e in [0, 1/2). With t = cos^2(pi e), both the vote and the hardest halfspace need between a*2^(td)/sqrt(1+td) and A*2^(td)/sqrt(1+td) leaves, for absolute constants 0 < a <= A. In odd dimensions the ratio of the two sizes tends to 1 whenever the size grows without bound. The package also proves the exact maximum at error zero, an exact criterion for comparing error and node counts at every depth, additive comparisons with the vote, the leading factor for fixed errors, and the exact worst error at a given depth. This Lean 4 package proves all of this without extra hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "decision trees",
+    "halfspaces",
+    "linear threshold functions",
+    "majority function",
+    "average-case complexity",
+    "vertex isoperimetry",
+    "arcsine law",
+    "cs.CC",
+    "math.CO",
+    "math.PR",
+    "cs.LG",
+    "MSC 2020: 68Q17",
+    "MSC 2020: 06E30",
+    "MSC 2020: 05D05",
+    "MSC 2020: 60G40",
+    "MSC 2020: 68T05",
+    "MSC 2020: 68V20"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25867922",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/how-many-leaves-does-the-hardest-halfspace-need",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1806.11061",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/S0021-9800(66)80059-5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00224-022-10084-x",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1145/3564246.3585199",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.15237",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2312.11540",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2201.10350",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-540-30215-5_13",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-540-73420-8_19",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/S0019-9958(84)80031-5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1911.07375",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2105.10386",
+      "relation": "references",
+      "resource_type": "publication-book"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

@@ -1,0 +1,1071 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "a834dd63c32b1338eb46b2fa258f94e935f38bd35dfb8fc4953bdaf37b350ef4",
+      "source_lines": 10,
+      "reader_sha256": "ee144013b3f99e18c328a80cffe5008edf16e978c6665b2a7889c529c0468bad",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "50584a1468d4beb909d58e0d9b1162f63150007a6d1785af0e9a5ea8e7eec09c",
+      "source_lines": 158,
+      "reader_sha256": "f0de32415767bb8ae555e6d18e941b20b0f4bd55af43d3b909440bc47280255c",
+      "reader_lines": 160,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "UniformDecisionTreeSizeLawHardest.lean",
+      "source_sha256": "14f4b2e7f8d7d0eaef7d15dc6ec465bbffdf51bf4f34fede16c040a48c8e641e",
+      "source_lines": 17,
+      "reader_sha256": "14f4b2e7f8d7d0eaef7d15dc6ec465bbffdf51bf4f34fede16c040a48c8e641e",
+      "reader_lines": 17,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ca5a0f1a7d1ea05e9b84ef0cf58af730b0b66515f6ff8669f64d0d909478c446",
+      "dossier_code_sha256": "4878fb819eb85219e648876cd477edf8bb1e6f9a45b94b40b62e00445e580626",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "UniformDecisionTreeSizeLawHardest/Defs.lean",
+      "source_sha256": "b6977eb1c7aa04492fb48222a8aa9bfb3d8e6c25d1a4841890118b920f9116c6",
+      "source_lines": 340,
+      "reader_sha256": "b6977eb1c7aa04492fb48222a8aa9bfb3d8e6c25d1a4841890118b920f9116c6",
+      "reader_lines": 340,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "88d1672549841e6a2e245d650d9065b90b31aa5145b43c131947e1c5afc9d7d9",
+      "dossier_code_sha256": "37a78eaffe438aa7bcc1bc3f3144bcf49a7cfccce3da72ad96b1ae71898e1122",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "mod_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "mod_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "mod_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "mod_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "UniformDecisionTreeSizeLawHardest/DualWindow.lean",
+      "source_sha256": "b5ccb250f8cb72c8428b9bb359511fe40588d17bd4586693678e7183e2a0c632",
+      "source_lines": 447,
+      "reader_sha256": "b5ccb250f8cb72c8428b9bb359511fe40588d17bd4586693678e7183e2a0c632",
+      "reader_lines": 447,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b989d27e803408b983acf8ad8b1e28315e1967655fc2c79d52b45d48f2dd0516",
+      "dossier_code_sha256": "44b1dbf7a0ae8fcb67f7b069cb32ebe2fd881648460fdc5cfc157177bfe16de3",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "mod_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          355,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "UniformDecisionTreeSizeLawHardest/Main.lean",
+      "source_sha256": "0cd7717efaee7e4c9b4352da3e5a6e3d5a49de1ecdb41019aee474541148ae4e",
+      "source_lines": 65,
+      "reader_sha256": "0cd7717efaee7e4c9b4352da3e5a6e3d5a49de1ecdb41019aee474541148ae4e",
+      "reader_lines": 65,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a7c2d1154f26fd62707d9da10888c0ce46bdc6557f8696b354b7ae45a8238c32",
+      "dossier_code_sha256": "a299ec1b0acb4fa15e41487c01bb37a5904bbc26f62338b0c05d63055927a467",
+      "dossier_doc_slots": [
+        [
+          37,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "UniformDecisionTreeSizeLawHardest/Pairs.lean",
+      "source_sha256": "eb5a9ae4f0601a4869957dd26dd2269c85dd4a7e30f931a992e8995fcad5c04d",
+      "source_lines": 362,
+      "reader_sha256": "eb5a9ae4f0601a4869957dd26dd2269c85dd4a7e30f931a992e8995fcad5c04d",
+      "reader_lines": 362,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7e5a8078297158d46f75176029b7a674b07a81525e62cb5315a50b7fcf8031ba",
+      "dossier_code_sha256": "c5a6d3ae5d023157355194d372801828e7d5bfe48a596deb19f63482936d9707",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "UniformDecisionTreeSizeLawHardest/Priced.lean",
+      "source_sha256": "d7e7f802f60d543262c5479176a544ef55bf95b5e9d72f6244b9a1c18fae1163",
+      "source_lines": 381,
+      "reader_sha256": "d7e7f802f60d543262c5479176a544ef55bf95b5e9d72f6244b9a1c18fae1163",
+      "reader_lines": 381,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "776d72d153b468e2e61edbe70783c3e8b983d64635deedd1501906d1f6581bd2",
+      "dossier_code_sha256": "4dbb621dd32f6e608707c29832ebfce2d12af38cfcc1ce92b052c7573cdfde09",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "mod_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "UniformDecisionTreeSizeLawHardest/Prices.lean",
+      "source_sha256": "12af996a46c14067466727e88d9542af6a958f9310b48d5bc6f477b4b6cffa72",
+      "source_lines": 229,
+      "reader_sha256": "12af996a46c14067466727e88d9542af6a958f9310b48d5bc6f477b4b6cffa72",
+      "reader_lines": 229,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "92467af7b54315553a4c3416493cb11efa9231679976b92cffcc71ec1cfc232b",
+      "dossier_code_sha256": "0516c3cca96764ce80f3eb9813503eaaf097891a79851f72eb744c3eeedbb947",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "mod_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "mod_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "UniformDecisionTreeSizeLawHardest/Relabel.lean",
+      "source_sha256": "132253c49b5f5084bc588f19bce638c9f4d153ee624179c0725df10c40dad229",
+      "source_lines": 450,
+      "reader_sha256": "132253c49b5f5084bc588f19bce638c9f4d153ee624179c0725df10c40dad229",
+      "reader_lines": 450,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a2abd63a7953daa5914a647874a0e394d4911ae99c431539c927d221112a8426",
+      "dossier_code_sha256": "2d5f6477ad03e8a0386faa08bfc3e89b0c28f975683443caf871b42e492fd6b7",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "mod_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "mod_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "mod_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "mod_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "UniformDecisionTreeSizeLawHardest/SizeLaw.lean",
+      "source_sha256": "9d5a34f5dd87c67cbba4288ba341814a3b4f8afb2a2db7379e2352fccb22d061",
+      "source_lines": 267,
+      "reader_sha256": "9d5a34f5dd87c67cbba4288ba341814a3b4f8afb2a2db7379e2352fccb22d061",
+      "reader_lines": 267,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d013d79c41c6740ea277490569121a9f815fe1f430d67c4e5fead700d5f2d00f",
+      "dossier_code_sha256": "235c22b4bee7f2e88c361582fa5bd4f2d8748b863c8f27ed8eb8d3e1c9724451",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "UniformDecisionTreeSizeLawHardest/ZeroError.lean",
+      "source_sha256": "09083ec09889a015b06f6d61214e70e7382c048ce550e8c037e42963668aafbe",
+      "source_lines": 417,
+      "reader_sha256": "09083ec09889a015b06f6d61214e70e7382c048ce550e8c037e42963668aafbe",
+      "reader_lines": 417,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b86ccd7615d771caaed54b3820c94400cece2b381821e5198cd46e30021af29c",
+      "dossier_code_sha256": "236c7934696d539369c73762f47f9ccff79a81a0905fd4437ef81819f3e1224c",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "mod_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "UniformDecisionTreeSizeLawHardest/ZeroErrorMax.lean",
+      "source_sha256": "235f03d569b78d9d0f1f6754664a0b006c4f42ae972e9c093e202cfb1d728ffe",
+      "source_lines": 377,
+      "reader_sha256": "235f03d569b78d9d0f1f6754664a0b006c4f42ae972e9c093e202cfb1d728ffe",
+      "reader_lines": 377,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e3bb14e75656280a1b40a599d41f5290dfc96b78e22d92db0ca856ba413bad30",
+      "dossier_code_sha256": "04ebf880f89600205359077ac8ca09a5fbcbba40a2b5102aa26f4092d39a882c",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "mod_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "UniformDecisionTreeSizeLawHardest/fidelity-packet-record.json",
+      "source_sha256": "2003eabac784a4be3e4a4b368687fa6e1bd5428c0b3ed7fa86212b63d24edcbf",
+      "source_lines": 573,
+      "reader_sha256": "8468905c0b2de0b7798a47ecaca2e3bca52ab887f884be137232616af903dfa4",
+      "reader_lines": 568,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "UniformDecisionTreeSizeLawHardest/fidelity.json",
+      "source_sha256": "51c1ae8aada8866be954522b6fad012279fe45d1bbaab08126f066221fa9e333",
+      "source_lines": 1377,
+      "reader_sha256": "6dfcfd30c257a73c17b01ae681aa93042ae229b0112a9e2e34c5991c934a5fac",
+      "reader_lines": 1359,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+    },
+    {
+      "path": "UniformDecisionTreeSizeLawHardest/receipt.json",
+      "source_sha256": "12ce9a086693961c5b1b85f4eb8b887c9cda0ffec7722ec573e917437a341c81",
+      "source_lines": 9952,
+      "reader_sha256": "2a1a399453416d6d9debdc236044ed4334e9aae2e293d19a758e406d7921fe99",
+      "reader_lines": 9042,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "aa39db6e158aa28d14f80b42af1d61839253617025d574b96db034e12eff942d",
+      "source_lines": 251,
+      "reader_sha256": "ecd4749eacaaacb60d5f44179ccdb100ad06beb90b76b3cc3c0433b1147287dd",
+      "reader_lines": 251,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}
